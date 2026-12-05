@@ -20,11 +20,14 @@
     clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
     wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5A9.5 9.5 0 003.8 16.8L2.5 21.5l4.8-1.3A9.5 9.5 0 1012 2.5zm0 17.3a7.8 7.8 0 01-4-1.1l-.3-.2-2.8.8.8-2.8-.2-.3A7.8 7.8 0 1112 19.8zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.4 6.4 0 01-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5a.9.9 0 00-.6.3 2.7 2.7 0 00-.9 2 4.7 4.7 0 001 2.5 10.8 10.8 0 004.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 001.6-1.1 2 2 0 00.1-1.1c0-.1-.2-.2-.4-.3z"/></svg>',
   };
-  K.logoSvg = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#0c2a26"/><circle cx="20" cy="20" r="13" fill="none" stroke="#cdea5c" stroke-width="1.2" stroke-dasharray="1.5 2.6"/><path d="M15.5 28c0-6 2.4-7.4 2.4-12.2 0-2.6-1.2-4.4-1.2-4.4M22 28c0-6 2.4-7.4 2.4-12.2 0-2.6-1.2-4.4-1.2-4.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  K.logoSvg = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="22" cy="22" r="16.5" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="1 3"/><text x="22" y="30.5" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-size="24" font-style="italic" fill="currentColor">T</text><circle cx="35.5" cy="10" r="3.2" fill="#e8684a"/></svg>';
 
   const links = [['index.html', 'Home', 'home'], ['about.html', 'About', 'about'], ['services.html', 'Treatments', 'services'], ['contact.html', 'Contact', 'contact']];
+  const ub = document.createElement('div');
+  ub.className = 'ub';
+  ub.innerHTML = `<div class="wrap"><span class="hs">${C.address} · Mon–Fri 9–6, Sat 10–4</span><span><i></i>Bookings on WhatsApp <a href="https://wa.me/${C.waIntl}">${C.whatsapp}</a></span></div>`;
   const hd = document.createElement('header');
-  hd.className = 'hd';
+  hd.className = 'hd' + (page === 'home' ? ' over' : '');
   hd.innerHTML = `<div class="wrap">
     <a class="logo" href="index.html" aria-label="${C.long} home">${K.logoSvg}<span><b>${C.name}</b><small>Hair & Scalp Clinic · Abuja</small></span></a>
     <nav class="nav" id="nav">${links.map(([h, t, k]) => `<a href="${h}" class="${k === page ? 'on' : ''}">${t}</a>`).join('')}<a class="btn btn-p" href="booking.html">Book a consultation</a></nav>
@@ -32,19 +35,21 @@
     <button class="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
   </div>`;
   document.body.prepend(hd);
+  document.body.prepend(ub);
   const bg = hd.querySelector('.burger');
   bg.addEventListener('click', () => { const o = hd.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
-  addEventListener('scroll', () => hd.classList.toggle('sc', scrollY > 10), { passive: true });
+  addEventListener('scroll', () => hd.classList.toggle('sc', scrollY > 40), { passive: true });
 
   const ft = document.createElement('footer');
   ft.className = 'foot';
   ft.innerHTML = `<div class="wrap"><div class="g">
     <div><a class="logo" href="index.html">${K.logoSvg}<span><b>${C.name}</b><small>Hair & Scalp Clinic · Abuja</small></span></a>
-      <p style="margin-top:18px;max-width:34ch">Specialist diagnosis and treatment of hair loss and scalp conditions, led by trichologist ${C.lead}.</p></div>
-    <div><h4>Clinic</h4><a href="about.html">About ${C.leadShort}</a><a href="services.html">Treatments & prices</a><a href="booking.html">Book online</a><a href="contact.html">Contact & directions</a></div>
-    <div><h4>Get in touch</h4><a href="https://wa.me/${C.waIntl}">WhatsApp ${C.whatsapp}</a><a href="tel:${C.phoneIntl}">Call ${C.phone}</a><a href="${C.igUrl}">${C.instagram}</a><a href="mailto:${C.email}">${C.email}</a></div>
-    <div><h4>Opening hours</h4>${C.hours.map(([d, h]) => `<div class="hr"><span>${d}</span><span>${h}</span></div>`).join('')}<p style="margin-top:12px">${C.address}</p></div>
-  </div><div class="bt"><span>© ${new Date().getFullYear()} ${C.long}. All rights reserved.</span><span><a href="admin/" style="display:inline">Staff login</a> · Photos: Unsplash (placeholders)</span></div></div>`;
+      <p style="margin-top:22px;max-width:36ch">Specialist diagnosis and treatment of hair loss and scalp conditions in Wuse 2, Abuja. Led by trichologist ${C.lead}.</p>
+      <form class="news" onsubmit="event.preventDefault();this.reset();KUNE.toast('Thank you. You\'re on the list for hair health tips.')"><input type="email" required placeholder="Email for monthly hair tips" aria-label="Email"><button class="btn btn-a">Join</button></form></div>
+    <div><h4>Clinic</h4><a href="about.html">About ${C.leadShort}</a><a href="services.html">Treatments & prices</a><a href="booking.html">Book online</a><a href="contact.html">Contact & directions</a><a href="admin/">Staff login</a></div>
+    <div><h4>Get in touch</h4><a href="https://wa.me/${C.waIntl}">WhatsApp ${C.whatsapp}</a><a href="tel:${C.phoneIntl}">Call ${C.phone}</a><a href="${C.igUrl}">Instagram ${C.instagram}</a><a href="mailto:${C.email}">${C.email}</a></div>
+    <div><h4>Opening hours</h4>${C.hours.map(([d, h]) => `<div class="hr"><span>${d}</span><span>${h}</span></div>`).join('')}<p style="margin-top:14px">${C.address}</p></div>
+  </div><div class="word" aria-hidden="true">Trichocunle</div><div class="bt"><span>© ${new Date().getFullYear()} ${C.long}. All rights reserved.</span><span>Photos are placeholders from Unsplash</span></div></div>`;
   document.body.append(ft);
 
   const wa = document.createElement('a');

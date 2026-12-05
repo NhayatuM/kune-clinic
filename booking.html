@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an appointment · Trichocunle Hair & Scalp Clinic</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 body{background:var(--stone)}
@@ -21,7 +20,7 @@ body{background:var(--stone)}
 .svs{display:grid;gap:10px}
 .so{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:.2s;width:100%}
 .so:hover{border-color:var(--sp3)}
-.so.on{border-color:var(--sp);background:#f4f8f2;box-shadow:inset 0 0 0 1px var(--sp)}
+.so.on{border-color:var(--sp);background:#f1f2fa;box-shadow:inset 0 0 0 1px var(--sp)}
 .so i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--stone2);display:grid;place-items:center}
 .so.on i{border-color:var(--sp);background:var(--sp)}.so.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .so b{font-weight:600;display:block}.so small{color:var(--soft);font-size:14px}
@@ -55,7 +54,7 @@ body{background:var(--stone)}
 .sum h3{color:#fff;margin:6px 0 18px}
 .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
 .row span:first-child{color:#a9bdb8}.row span:last-child{text-align:right}
-.tot{font:400 34px var(--serif);color:#fff}
+.tot{font:700 30px var(--sans);letter-spacing:-.03em;color:#fff}
 .sum .sm{font-size:13px;color:#a9bdb8;margin-top:14px}
 .pay{display:grid;gap:10px}
 .ok{text-align:center;padding:20px 0}
@@ -95,6 +94,7 @@ const T=K.today();
 // first bookable day
 let d0=K.addDays(T,1);while(d0.getDay()===0)d0=K.addDays(d0,1);
 if(!st.date)st.date=K.ymd(d0);
+const qd=q.get('d');if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)){const dd=K.parse(qd);if(dd>=d0&&dd.getDay()!==0&&(dd-d0)/864e5<56){st.date=qd;st.wk=Math.floor((dd-K.addDays(T,1))/864e5/14)}}
 
 function sum(){
   const s=K.svc(st.sid);
