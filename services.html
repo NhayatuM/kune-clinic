@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treatments & prices · Trichocunle Hair & Scalp Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;position:sticky;top:78px;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);padding:12px 0}
+.tab{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font:500 15px var(--sans);cursor:pointer;color:var(--soft)}
+.tab.on{background:var(--sp);color:#fff;border-color:var(--sp)}
+.sv{display:grid;grid-template-columns:300px 1fr auto;gap:clamp(20px,3vw,44px);padding:34px 0;border-top:1px solid var(--line);align-items:start}
+.sv .im{aspect-ratio:4/3;border-radius:18px;overflow:hidden;background:linear-gradient(140deg,var(--sp3),var(--sp))}
+.sv .im img{width:100%;height:100%;object-fit:cover}
+.sv .tg{font-size:13px;font-weight:600;color:var(--sp3)}
+.sv h3{font-size:clamp(28px,2.6vw,36px);margin:6px 0 12px}
+.sv p{color:var(--soft);max-width:60ch}
+.sv ul{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;list-style:none}
+.sv li{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--stone)}
+.sv .pr{text-align:right;display:grid;gap:12px;justify-items:end}
+.sv .pr b{font:400 34px/1 var(--serif);white-space:nowrap}
+.sv .pr small{color:var(--soft);font-size:14px;white-space:nowrap}
+.pop{display:inline-block;font-size:12px;font-weight:600;background:var(--acc);color:var(--sp);padding:4px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+@media(max-width:900px){.sv{grid-template-columns:200px 1fr}.sv .pr{grid-column:1/-1;justify-items:start;text-align:left;grid-template-columns:auto auto 1fr;align-items:center}}
+@media(max-width:600px){.sv{grid-template-columns:1fr}.sv .pr{grid-template-columns:1fr;}}
+.mem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mem div{border-radius:var(--r);padding:34px;background:var(--sp2);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:14px}
+.mem div.hi{background:var(--acc);color:var(--sp)}
+.mem div.hi p,.mem div.hi li{color:var(--sp)}
+.mem b{font:400 30px var(--serif)}
+.mem .p{font:400 44px/1 var(--serif)}.mem .p small{font:400 15px var(--sans);opacity:.75}
+.mem p,.mem li{color:#a9bdb8;font-size:15px}
+.mem ul{margin:0;padding:0 0 0 18px;display:grid;gap:6px;flex:1}
+@media(max-width:900px){.mem{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="services">
+
+<section class="ph-hero"><div class="wrap">
+  <p class="kick">Treatments & prices</p>
+  <h1>Clear treatments. Clear prices.</h1>
+  <p class="lede">Every journey starts with a consultation. From there we recommend only what your hair and scalp need, and you'll always know the cost before we begin.</p>
+</div></section>
+
+<section class="band" style="padding-top:30px"><div class="wrap">
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <div id="list"></div>
+</div></section>
+
+<section class="band dark"><div class="wrap">
+  <div class="sh rv-in"><div><p class="kick">Programmes & membership</p><h2>Better value when you commit to results.</h2></div></div>
+  <div class="mem rv-in">
+    <div><b>Edge recovery</b><span class="p">₦250,000 <small>/ 12 weeks</small></span><ul><li>6 in-clinic treatments</li><li>Monthly density mapping</li><li>Protective-style plan</li></ul><a class="btn btn-g" href="booking.html?s=traction">Start the programme</a></div>
+    <div class="hi"><b>PRP course of three</b><span class="p">₦480,000 <small>save ₦60,000</small></span><ul><li>3 PRP sessions a month apart</li><li>Mapping before and after</li><li>Home growth serum included</li></ul><a class="btn btn-p" href="booking.html?s=prp3">Book the course</a></div>
+    <div><b>Hair health membership</b><span class="p">₦45,000 <small>/ month</small></span><ul><li>One treatment every month</li><li>Quarterly trichoscopy</li><li>10% off all products</li></ul><a class="btn btn-g" href="booking.html?s=member">Join</a></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="cta rv-in"><div><h2>Not sure which treatment is right?</h2><p>Start with a consultation. The fee is deducted if you begin a programme within 30 days.</p></div><div class="ctas"><a class="btn btn-a" href="booking.html?s=consult">Book a consultation</a></div></div>
+</div></section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const K=KUNE,e=K.esc;
+const cats=['All',...K.categories];let cur='All';
+const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const render=()=>{
+  tabs.innerHTML=cats.map(c=>`<button class="tab ${c===cur?'on':''}" role="tab" aria-selected="${c===cur}" data-c="${c}">${c}</button>`).join('');
+  tabs.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.c;render()});
+  list.innerHTML=K.services.filter(s=>cur==='All'||s.cat===cur).map(s=>`<article class="sv rv-in" id="${s.id}"><div class="im"><img src="${K.img[s.img]}" alt="" loading="lazy"></div><div><span class="tg">${s.cat}</span><h3>${e(s.name)}${s.pop?'<span class="pop">Popular</span>':''}</h3><p>${e(s.long)}</p><ul>${s.incl.map(i=>`<li>${e(i)}</li>`).join('')}</ul></div><div class="pr"><b>${K.naira(s.price)}</b><small>${s.unit?s.unit.slice(1):s.dur+' minutes'}</small><a class="btn btn-p" href="booking.html?s=${s.id}">Book</a></div></article>`).join('');
+  K.reveal();K.imgFallback();
+};
+render();
+}
+</script>
+</body>
+</html>

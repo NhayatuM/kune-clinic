@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Kune Balogun · Trichocunle Hair & Scalp Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ab{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.port{position:relative;aspect-ratio:4/5;border-radius:200px 200px 28px 28px;overflow:hidden;background:linear-gradient(160deg,var(--sp3),var(--sp))}
+.port img{width:100%;height:100%;object-fit:cover}
+.port .cap{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:18px;padding:16px 18px;font-size:14px;color:var(--soft)}
+.port .cap b{display:block;font:400 24px var(--serif);color:var(--ink)}
+.ab .body p{font-size:18px;color:var(--soft);margin-top:18px;max-width:60ch}
+.ab .body p:first-of-type{font:400 clamp(24px,2.2vw,30px)/1.3 var(--serif);color:var(--ink)}
+.note{font-size:13px;color:var(--soft);margin-top:22px;padding:12px 16px;border-radius:12px;background:var(--stone);display:inline-block}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.vals div{background:#fff;border-radius:var(--r);padding:32px;border:1px solid var(--line)}
+.vals b{display:block;font:400 28px var(--serif);margin:14px 0 10px}
+.vals p{color:var(--soft)}
+.vals svg{width:30px;height:30px;color:var(--sp3)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:28px;overflow:hidden;border:1px solid var(--line)}
+.vs>div{padding:clamp(28px,4vw,48px)}
+.vs>div:last-child{background:var(--sp);color:#eef3f1}
+.vs h3{margin-bottom:20px}
+.vs li{padding:10px 0;border-top:1px solid var(--line);list-style:none;display:flex;gap:12px}
+.vs>div:last-child li{border-color:rgba(255,255,255,.1)}
+.vs ul{padding:0;margin:0}
+.vs svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--acc2)}
+@media(max-width:860px){.ab,.vs{grid-template-columns:1fr}.vals{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="about">
+
+<section class="ph-hero"><div class="wrap">
+  <p class="kick">About the clinic</p>
+  <h1>Specialist hair care, led by a trichologist who listens.</h1>
+  <p class="lede">Trichocunle Hair & Scalp Clinic was founded by Kune Balogun to give people in Abuja what they could rarely find: a proper diagnosis for hair loss, and treatment that is measured, honest and kind.</p>
+</div></section>
+
+<section class="band"><div class="wrap ab">
+  <div class="port rv-in"><img id="pi" alt="Treatment at Trichocunle"><div class="cap"><b>Kune Balogun</b>Founder & lead trichologist</div></div>
+  <div class="body rv-in">
+    <p class="kick">Meet Kune</p>
+    <p>“Most people who sit in my chair have already spent a lot of money on products that were never going to work, because nobody looked for the cause.”</p>
+    <p>Kune Balogun is the trichologist behind Trichocunle, with a practice in Wuse 2 and thousands of followers on Instagram who come to him for straight answers about their hair and scalp.</p>
+    <p>His focus is the conditions that affect Nigerians most and are explained least: traction alopecia from tight styles, scarring alopecia at the crown, shedding after childbirth or illness, and stubborn scalp conditions. Every plan starts with a close look under the trichoscope and ends with measurable results.</p>
+    <span class="note">Biography written for the preview. Kune's qualifications, memberships and own words will go here.</span>
+  </div>
+</div></section>
+
+<section class="band stoneb"><div class="wrap">
+  <div class="sh rv-in"><div><p class="kick">How we work</p><h2>Three promises to every client.</h2></div></div>
+  <div class="vals rv-in" id="vals"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="sh rv-in"><div><p class="kick">Trichologist or salon?</p><h2>Why a specialist makes the difference.</h2></div></div>
+  <div class="vs rv-in" id="vs"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="cta rv-in"><div><h2>Ready to find out what's really going on?</h2><p>Book your consultation online. You'll leave with answers and a written plan.</p></div><div class="ctas"><a class="btn btn-a" href="booking.html?s=consult">Book a consultation</a></div></div>
+</div></section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const K=KUNE,I=K.icon;
+document.getElementById('pi').src=K.img.apply;
+document.getElementById('vals').innerHTML=[[I.lens,'Diagnose before we treat','We never sell a treatment before we understand the cause. Your consultation always includes a full scalp examination.'],[I.chart,'Prove progress','Baseline images and density readings at the start, compared at every review. If something isn’t working, we change the plan.'],[I.shield,'Honest advice','If a treatment won’t help you, we’ll say so. If you need a doctor, we’ll refer you to one.']].map(([i,t,d])=>`<div>${i}<b>${t}</b><p>${d}</p></div>`).join('');
+const L=a=>'<ul>'+a.map(x=>`<li>${I.check}${x}</li>`).join('')+'</ul>';
+document.getElementById('vs').innerHTML=`<div><h3>A typical salon</h3>${L(['Treats the hair you can see','Recommends products to try','No measurements, no records','Can’t identify medical causes'])}</div><div><h3>Trichocunle</h3>${L(['Examines the scalp and follicles under magnification','Finds the cause: medical, genetic, styling or lifestyle','Measures density and tracks it over time','Works with doctors and labs when needed'])}</div>`;
+}
+</script>
+</body>
+</html>

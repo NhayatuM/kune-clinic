@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Trichocunle Hair & Scalp Clinic, Wuse 2 Abuja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.ct{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:start}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cc{display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:20px;background:var(--stone);text-decoration:none;transition:.25s}
+a.cc:hover{background:var(--stone2)}
+.cc svg{width:26px;height:26px;color:var(--sp3);margin-bottom:8px}
+.cc small{color:var(--soft);font-size:14px}.cc b{font-weight:600;overflow-wrap:anywhere}
+.cc.wide{grid-column:1/-1}
+.hrs .r{display:flex;justify-content:space-between;padding:8px 0;border-top:1px solid var(--stone2);font-size:15px}
+.hrs .r:first-child{border:0}
+.map{margin-top:14px;border-radius:24px;overflow:hidden;height:300px;position:relative;background:#e9efe9}
+.map iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
+.formp{background:#fff;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3.4vw,44px);box-shadow:0 30px 80px -50px rgba(12,42,38,.4)}
+.formp h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:10px}
+.formp form{display:grid;gap:16px;margin-top:26px}
+@media(max-width:900px){.ct{grid-template-columns:1fr}}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="contact">
+
+<section class="ph-hero"><div class="wrap">
+  <p class="kick">Contact</p>
+  <h1>We're in Wuse 2. Come and see us.</h1>
+  <p class="lede">The quickest way to reach the team is WhatsApp. For appointments, you can book online any time.</p>
+</div></section>
+
+<section class="band"><div class="wrap ct">
+  <div class="rv-in">
+    <div class="cards" id="cards"></div>
+    <div class="map"><iframe title="Map of Wuse 2, Abuja" loading="lazy" src="https://www.google.com/maps?q=Wuse+2,+Abuja&z=15&output=embed"></iframe></div>
+  </div>
+  <div class="formp rv-in">
+    <h2>Send us a message</h2>
+    <p style="color:var(--soft)">Questions about a treatment, prices or partnerships. We reply within one working day.</p>
+    <form id="cf" novalidate>
+      <div class="grid2"><div class="field"><label for="a">Name</label><input id="a" autocomplete="name" required></div><div class="field"><label for="b">Phone or email</label><input id="b" required></div></div>
+      <div class="field"><label for="c">Subject</label><select id="c"><option>Question about a treatment</option><option>Prices and packages</option><option>Change or cancel an appointment</option><option>Product enquiry</option><option>Partnerships & media</option></select></div>
+      <div class="field"><label for="d">Message</label><textarea id="d" required></textarea></div>
+      <p class="err" id="er" style="color:#b23b2b;font-size:14px;min-height:20px"></p>
+      <button class="btn btn-p" type="submit">Send message</button>
+    </form>
+  </div>
+</div></section>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const K=KUNE,C=K.clinic,I=K.icon,e=K.esc;
+document.getElementById('cards').innerHTML=`
+<a class="cc" href="https://wa.me/${C.waIntl}">${I.wa.replace('fill="currentColor"','fill="#1d4d46"')}<small>WhatsApp bookings</small><b>${C.whatsapp}</b></a>
+<a class="cc" href="tel:${C.phoneIntl}">${I.phone}<small>Call the clinic</small><b>${C.phone}</b></a>
+<a class="cc" href="${C.igUrl}">${I.ig}<small>Instagram</small><b>${C.instagram}</b></a>
+<a class="cc" href="mailto:${C.email}">${I.mail}<small>Email</small><b>${C.email}</b></a>
+<div class="cc">${I.pin}<small>Address</small><b>${C.address}</b></div>
+<div class="cc hrs">${I.clock}<small>Opening hours</small>${C.hours.map(([d,h])=>`<div class="r"><span>${d}</span><b>${h}</b></div>`).join('')}</div>`;
+const f=document.getElementById('cf');
+f.addEventListener('submit',ev=>{ev.preventDefault();const er=document.getElementById('er');
+  if(!a.value.trim()||!b.value.trim()||!d.value.trim()){er.textContent='Please fill in your name, contact and message.';return}
+  er.textContent='';f.reset();K.toast('Thank you. Your message has been sent to the clinic.')});
+const a=document.getElementById('a'),b=document.getElementById('b'),d=document.getElementById('d');
+}
+</script>
+</body>
+</html>

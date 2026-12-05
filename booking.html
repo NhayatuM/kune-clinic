@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an appointment · Trichocunle Hair & Scalp Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+body{background:var(--stone)}
+.bk{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start;padding:40px 0 90px}
+.panel{background:#fff;border-radius:28px;padding:clamp(22px,3.4vw,44px);border:1px solid var(--line)}
+.steps{display:flex;gap:6px;margin-bottom:34px}
+.steps div{flex:1;font-size:13px;color:var(--soft)}
+.steps div::before{content:"";display:block;height:4px;border-radius:4px;background:var(--stone2);margin-bottom:10px;transition:.4s}
+.steps div.on{color:var(--ink);font-weight:600}.steps div.on::before,.steps div.done::before{background:var(--sp3)}
+.panel h2{font-size:clamp(32px,3.4vw,44px);margin-bottom:8px}
+.panel .sub{color:var(--soft);margin-bottom:28px}
+.ccat{font-size:13px;font-weight:600;color:var(--sp3);margin:26px 0 10px}
+.svs{display:grid;gap:10px}
+.so{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:.2s;width:100%}
+.so:hover{border-color:var(--sp3)}
+.so.on{border-color:var(--sp);background:#f4f8f2;box-shadow:inset 0 0 0 1px var(--sp)}
+.so i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--stone2);display:grid;place-items:center}
+.so.on i{border-color:var(--sp);background:var(--sp)}.so.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.so b{font-weight:600;display:block}.so small{color:var(--soft);font-size:14px}
+.so .p{font-weight:600;white-space:nowrap;text-align:right}.so .p small{display:block;font-weight:400}
+.days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px}
+.day{flex:none;scroll-snap-align:start;width:76px;min-height:92px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;display:grid;place-items:center;align-content:center;gap:2px;transition:.2s}
+.day small{font-size:13px;color:var(--soft)}.day b{font:400 30px/1 var(--serif)}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.day.on{background:var(--sp);color:#fff;border-color:var(--sp)}.day.on small{color:var(--acc)}
+.dnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
+.dnav b{font:400 24px var(--serif)}
+.dnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:20px}
+.tm{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 15px var(--sans);cursor:pointer;color:var(--ink)}
+.tm:disabled{background:var(--stone);color:#b3ada3;text-decoration:line-through;cursor:not-allowed;border-color:transparent}
+.tm.on{background:var(--sp);color:#fff;border-color:var(--sp)}
+.tl{font-size:13px;color:var(--soft);margin-top:22px}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:34px;flex-wrap:wrap}
+.form{display:grid;gap:16px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{display:flex}
+.seg input{position:absolute;opacity:0}
+.seg span{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;cursor:pointer;font-size:15px}
+.seg input:checked+span{background:var(--sp);color:#fff;border-color:var(--sp)}
+.seg input:focus-visible+span{outline:3px solid var(--acc2)}
+.err{color:#b23b2b;font-size:14px;min-height:20px}
+.sum{position:sticky;top:100px;background:var(--sp);color:#eef3f1;border-radius:28px;overflow:hidden}
+.sum .im{height:170px;background:linear-gradient(140deg,var(--sp3),var(--sp));overflow:hidden}.sum .im img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.sum .bd{padding:26px}
+.sum .kick{color:var(--acc)}
+.sum h3{color:#fff;margin:6px 0 18px}
+.row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
+.row span:first-child{color:#a9bdb8}.row span:last-child{text-align:right}
+.tot{font:400 34px var(--serif);color:#fff}
+.sum .sm{font-size:13px;color:#a9bdb8;margin-top:14px}
+.pay{display:grid;gap:10px}
+.ok{text-align:center;padding:20px 0}
+.ok .badge{width:84px;height:84px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 22px;color:var(--sp);animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+.ok .badge svg{width:40px;height:40px}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.ref{display:inline-block;font:600 15px var(--sans);background:var(--stone);padding:8px 14px;border-radius:10px;margin:14px 0}
+.mail{margin-top:30px;text-align:left;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.mail .mh{background:var(--stone);padding:14px 18px;font-size:13px;color:var(--soft);display:grid;gap:3px}
+.mail .mh b{color:var(--ink)}
+.mail .mb{padding:20px 18px;font-size:15px}
+.mail table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.mail td{padding:8px 0;border-top:1px solid var(--line)}.mail td:first-child{color:var(--soft);width:38%}
+@media(max-width:980px){.bk{grid-template-columns:1fr}.sum{position:static;order:-1}.sum .im{display:none}}
+</style>
+</head>
+<body data-page="booking">
+
+<main class="wrap">
+  <div class="bk">
+    <div class="panel" id="panel" aria-live="polite"></div>
+    <aside class="sum" id="sum"></aside>
+  </div>
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/site.js"></script>
+<script>
+{
+const K=KUNE,C=K.clinic,e=K.esc,I=K.icon;
+const q=new URLSearchParams(location.search);
+const st={step:1,sid:K.svc(q.get('s'))?q.get('s'):'consult',date:null,time:null,wk:0,info:{name:'',phone:'',email:'',gender:'',concern:'',notes:'',first:'Yes'},pay:'clinic'};
+const P=document.getElementById('panel'),S=document.getElementById('sum');
+const names=['Treatment','Date & time','Your details','Confirm'];
+const steps=()=>`<div class="steps">${names.map((n,i)=>`<div class="${i+1===st.step?'on':i+1<st.step?'done':''}">${n}</div>`).join('')}</div>`;
+const T=K.today();
+// first bookable day
+let d0=K.addDays(T,1);while(d0.getDay()===0)d0=K.addDays(d0,1);
+if(!st.date)st.date=K.ymd(d0);
+
+function sum(){
+  const s=K.svc(st.sid);
+  const dep=['prp','prp3','traction','micro'].includes(s.id)?Math.round(s.price*0.3/1000)*1000:0;
+  S.innerHTML=`<div class="im"><img src="${K.img[s.img]}" alt=""></div><div class="bd"><span class="kick" style="margin:0">Your appointment</span><h3>${e(s.name)}</h3>
+  <div class="row"><span>Duration</span><span>${s.dur} min</span></div>
+  <div class="row"><span>Date</span><span>${st.date&&st.step>1?K.fmtDate(st.date):'Choose a date'}</span></div>
+  <div class="row"><span>Time</span><span>${st.time?K.fmtTime(st.time):'Choose a time'}</span></div>
+  <div class="row"><span>With</span><span>${s.id==='consult'||s.id.startsWith('prp')?C.lead:'Clinic team'}</span></div>
+  <div class="row" style="align-items:baseline"><span>Total</span><span class="tot">${K.naira(s.price)}</span></div>
+  ${dep?`<p class="sm">A ${K.naira(dep)} deposit secures this booking. The balance is paid at the clinic.</p>`:`<p class="sm">Pay at the clinic by transfer, POS or card. Free cancellation up to 24 hours before.</p>`}</div>`;
+  S.querySelector('img').addEventListener('error',function(){this.style.opacity=0});
+  return dep;
+}
+
+function step1(){
+  P.innerHTML=steps()+`<h2>Choose a treatment</h2><p class="sub">New to the clinic? Start with a trichology consultation.</p>`+
+  K.categories.map(c=>`<p class="ccat">${c}</p><div class="svs">${K.services.filter(s=>s.cat===c).map(s=>`<button class="so ${s.id===st.sid?'on':''}" data-id="${s.id}"><i></i><span><b>${e(s.name)}</b><small>${e(s.short)}</small></span><span class="p">${K.naira(s.price)}<small>${s.unit?'per month':s.dur+' min'}</small></span></button>`).join('')}</div>`).join('')+
+  `<div class="nav2"><span></span><button class="btn btn-p" id="nx">Continue to date & time</button></div>`;
+  P.querySelectorAll('.so').forEach(b=>b.onclick=()=>{st.sid=b.dataset.id;P.querySelectorAll('.so').forEach(x=>x.classList.toggle('on',x===b));sum()});
+  document.getElementById('nx').onclick=()=>go(2);
+}
+
+function step2(){
+  const days=[];for(let i=0;i<14;i++)days.push(K.addDays(T,1+st.wk*14+i));
+  const m=days[0],m2=days[13];
+  const label=K.MONTHS_L[m.getMonth()]+(m.getMonth()!==m2.getMonth()?' – '+K.MONTHS_L[m2.getMonth()]:'')+' '+m2.getFullYear();
+  const slots=K.slots(st.date);
+  P.innerHTML=steps()+`<h2>Pick a date and time</h2><p class="sub">Times shown in Abuja time (WAT). Sundays closed.</p>
+  <div class="dnav"><button id="pv" aria-label="Earlier dates" ${st.wk?'':'disabled'}>‹</button><b>${label}</b><button id="nv" aria-label="Later dates" ${st.wk<3?'':'disabled'}>›</button></div>
+  <div class="days" id="days">${days.map(d=>`<button class="day ${K.ymd(d)===st.date?'on':''}" data-d="${K.ymd(d)}" ${d.getDay()===0?'disabled':''}><small>${K.DAYS[d.getDay()]}</small><b>${d.getDate()}</b><small>${K.MONTHS[d.getMonth()]}</small></button>`).join('')}</div>
+  <div class="times">${slots.length?slots.map(s=>`<button class="tm ${s.t===st.time?'on':''}" data-t="${s.t}" ${s.free?'':'disabled'}>${K.fmtTime(s.t)}</button>`).join(''):'<p>Closed on this day.</p>'}</div>
+  <p class="tl">${slots.filter(s=>s.free).length} times available on ${K.fmtDate(st.date)}. Need a time you can't see? <a href="https://wa.me/${C.waIntl}">Ask us on WhatsApp</a>.</p>
+  <p class="err" id="er"></p>
+  <div class="nav2"><button class="btn btn-o" id="bk">Back</button><button class="btn btn-p" id="nx">Continue</button></div>`;
+  P.querySelectorAll('.day').forEach(b=>b.onclick=()=>{st.date=b.dataset.d;st.time=null;step2();sum()});
+  P.querySelectorAll('.tm').forEach(b=>b.onclick=()=>{st.time=b.dataset.t;P.querySelectorAll('.tm').forEach(x=>x.classList.toggle('on',x===b));sum()});
+  document.getElementById('pv').onclick=()=>{st.wk--;step2()};document.getElementById('nv').onclick=()=>{st.wk++;step2()};
+  document.getElementById('bk').onclick=()=>go(1);
+  document.getElementById('nx').onclick=()=>{if(!st.time){document.getElementById('er').textContent='Please choose a time to continue.';return}go(3)};
+  const on=P.querySelector('.day.on');if(on)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+
+function step3(){
+  const f=st.info;
+  P.innerHTML=steps()+`<h2>Your details</h2><p class="sub">We'll send your confirmation and reminders to these details.</p>
+  <form class="form" id="fm" novalidate>
+   <div class="field"><label for="n">Full name</label><input id="n" autocomplete="name" value="${e(f.name)}" required></div>
+   <div class="grid2"><div class="field"><label for="ph">Phone (WhatsApp)</label><input id="ph" type="tel" autocomplete="tel" placeholder="0803 000 0000" value="${e(f.phone)}" required></div>
+   <div class="field"><label for="em">Email</label><input id="em" type="email" autocomplete="email" value="${e(f.email)}" required></div></div>
+   <div class="field"><label>First visit to the clinic?</label><div class="seg">${['Yes','No'].map(v=>`<label><input type="radio" name="fv" value="${v}" ${f.first===v?'checked':''}><span>${v}</span></label>`).join('')}</div></div>
+   <div class="field"><label for="cn">Main concern</label><select id="cn"><option value="">Choose one</option>${K.conditions.map(c=>`<option ${f.concern===c[0]?'selected':''}>${c[0]}</option>`).join('')}<option ${f.concern==='Not sure'?'selected':''}>Not sure</option></select></div>
+   <div class="field"><label for="nt">Anything we should know? <span style="color:var(--soft);font-weight:400">(optional)</span></label><textarea id="nt" placeholder="How long it's been happening, styles you wear, medication…">${e(f.notes)}</textarea></div>
+   <p class="err" id="er"></p>
+  </form>
+  <div class="nav2"><button class="btn btn-o" id="bk">Back</button><button class="btn btn-p" id="nx">Review booking</button></div>`;
+  const save=()=>{f.name=n.value.trim();f.phone=ph.value.trim();f.email=em.value.trim();f.concern=cn.value;f.notes=nt.value.trim();f.first=(P.querySelector('[name=fv]:checked')||{}).value||'Yes'};
+  const n=document.getElementById('n'),ph=document.getElementById('ph'),em=document.getElementById('em'),cn=document.getElementById('cn'),nt=document.getElementById('nt');
+  document.getElementById('bk').onclick=()=>{save();go(2)};
+  document.getElementById('nx').onclick=()=>{save();const er=document.getElementById('er');
+    if(f.name.split(' ').filter(Boolean).length<2)return er.textContent='Please enter your first and last name.',n.focus();
+    if(f.phone.replace(/\D/g,'').length<10)return er.textContent='Please enter a valid phone number.',ph.focus();
+    if(!/^\S+@\S+\.\S+$/.test(f.email))return er.textContent='Please enter a valid email address.',em.focus();
+    go(4)};
+}
+
+function step4(){
+  const s=K.svc(st.sid),dep=sum(),f=st.info;
+  P.innerHTML=steps()+`<h2>Confirm your booking</h2><p class="sub">Check everything looks right.</p>
+  <div class="mail" style="margin-top:0"><div class="mb"><table>
+   <tr><td>Treatment</td><td>${e(s.name)}</td></tr><tr><td>When</td><td>${K.fmtDate(st.date)} at ${K.fmtTime(st.time)}</td></tr>
+   <tr><td>Name</td><td>${e(f.name)}</td></tr><tr><td>Phone</td><td>${e(f.phone)}</td></tr><tr><td>Email</td><td>${e(f.email)}</td></tr>
+   <tr><td>Concern</td><td>${e(f.concern||'Not given')}</td></tr></table></div></div>
+  <p class="ccat" style="margin-top:28px">Payment</p>
+  <div class="pay">${(dep?[['deposit',`Pay ${K.naira(dep)} deposit now`,'Card or bank transfer via Paystack. Balance at the clinic.'],['clinic','Pay in full at the clinic','We\'ll hold your slot for 24 hours while we confirm.']]:[['clinic','Pay at the clinic','Transfer, POS or card on the day.'],['now',`Pay ${K.naira(s.price)} now`,'Card or bank transfer via Paystack.']]).map(([v,t,d])=>`<button class="so ${st.pay===v?'on':''}" data-v="${v}"><i></i><span><b>${t}</b><small>${d}</small></span><span></span></button>`).join('')}</div>
+  <p class="tl">By booking you agree to our 24-hour cancellation policy.</p>
+  <div class="nav2"><button class="btn btn-o" id="bk">Back</button><button class="btn btn-p" id="nx">Confirm booking</button></div>`;
+  if(!['clinic','deposit','now'].includes(st.pay))st.pay='clinic';
+  P.querySelectorAll('.pay .so').forEach(b=>b.onclick=()=>{st.pay=b.dataset.v;P.querySelectorAll('.pay .so').forEach(x=>x.classList.toggle('on',x===b))});
+  document.getElementById('bk').onclick=()=>go(3);
+  document.getElementById('nx').onclick=e2=>{const b=e2.currentTarget;b.disabled=true;b.textContent='Confirming…';setTimeout(done,900)};
+}
+
+function done(){
+  const s=K.svc(st.sid),f=st.info,ref='TC-'+String(Date.now()).slice(-6);
+  K.addBooking({ref,sid:s.id,date:st.date,time:st.time,name:f.name,phone:f.phone,email:f.email,concern:f.concern,notes:f.notes,first:f.first,pay:st.pay,price:s.price,created:new Date().toISOString()});
+  st.step=5;
+  P.innerHTML=`<div class="ok"><div class="badge">${I.check}</div><h2>You're booked in, ${e(f.name.split(' ')[0])}.</h2>
+  <p class="sub" style="margin:10px auto 0;max-width:46ch">${e(s.name)} on ${K.fmtDate(st.date)} at ${K.fmtTime(st.time)}. We've emailed your confirmation and will send a WhatsApp reminder the day before.</p>
+  <span class="ref">Booking reference ${ref}</span>
+  <div class="ctas" style="justify-content:center;margin-top:10px"><a class="btn btn-p" href="index.html">Back to home</a><a class="btn btn-o" href="https://wa.me/${C.waIntl}">Message the clinic</a></div>
+  <div class="mail"><div class="mh"><span>Automatic email sent to the clinic</span><b>New booking: ${e(f.name)} · ${K.fmtDate(st.date)}, ${K.fmtTime(st.time)}</b><span>To: ${C.email}</span></div>
+  <div class="mb">Hello Kune, a new appointment has just been booked online.<table>
+   <tr><td>Client</td><td>${e(f.name)} ${f.first==='Yes'?'(new client)':''}</td></tr><tr><td>Treatment</td><td>${e(s.name)} · ${K.naira(s.price)}</td></tr>
+   <tr><td>When</td><td>${K.fmtDate(st.date)} at ${K.fmtTime(st.time)}</td></tr><tr><td>Contact</td><td>${e(f.phone)} · ${e(f.email)}</td></tr>
+   <tr><td>Concern</td><td>${e(f.concern||'Not given')}</td></tr>${f.notes?`<tr><td>Notes</td><td>${e(f.notes)}</td></tr>`:''}</table>
+   <p style="margin-top:14px"><a class="btn btn-p" href="admin/index.html#appointments" style="min-height:44px">Open in dashboard</a></p></div></div></div>`;
+  scrollTo({top:0,behavior:'smooth'});
+}
+
+function go(n){st.step=n;sum();[0,step1,step2,step3,step4][n]();scrollTo({top:0,behavior:'smooth'})}
+go(1);
+}
+</script>
+</body>
+</html>

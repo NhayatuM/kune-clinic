@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Trichocunle OS · Clinic dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<section class="login" id="login">
+  <div class="art">
+    <div class="brand"><span id="lg1"></span><span><b>Trichocunle OS</b><small>Clinic management</small></span></div>
+    <div>
+      <h2>Your whole clinic, on one screen.</h2>
+      <p>Bookings, patients, treatment progress and revenue for Trichocunle Hair & Scalp Clinic.</p>
+      <ul><li>Live calendar and online bookings</li><li>Patient records and follow-ups</li><li>Revenue, analytics and stock</li></ul>
+    </div>
+    <small style="color:#7f9792;position:relative">Private area. Authorised staff only.</small>
+  </div>
+  <div class="fm">
+    <form id="lf" novalidate>
+      <div class="brand" style="margin-bottom:8px"><span id="lg2"></span><span><b>Trichocunle</b><small style="color:var(--soft)">Staff sign in</small></span></div>
+      <h1>Welcome back</h1>
+      <div class="fl"><label for="le">Email</label><input id="le" type="email" autocomplete="username" value="kune@trichocunle.com"></div>
+      <div class="fl"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" value="demo2026"></div>
+      <p id="lerr" style="color:var(--bad);font-size:13px;margin:0;min-height:18px"></p>
+      <button class="btn btn-p" style="height:50px" type="submit">Sign in</button>
+      <p class="hint">Demo access is filled in. Just press Sign in.</p>
+      <a href="../index.html" style="font-size:13px;color:var(--soft)">← Back to the public website</a>
+    </form>
+  </div>
+</section>
+
+<div class="app" id="app" hidden>
+  <aside class="sb" id="sb"></aside>
+  <div class="main">
+    <header class="tb">
+      <button class="ib mb" id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="gs" placeholder="Search patients, phone numbers…" autocomplete="off" aria-label="Search patients"><div class="sres" id="sres"></div></div>
+      <div class="sp"></div>
+      <span class="hide-s" id="today" style="color:var(--soft);font-size:13.5px"></span>
+      <button class="ib" id="bell" aria-label="Notifications"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="dot" id="bdot" hidden></span></button>
+      <button class="btn btn-p" id="newA"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="hide-s">New appointment</span></button>
+    </header>
+    <main class="pg" id="pg"></main>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-live="polite"><div class="dh"><b id="dt"></b><button class="x" id="dx" aria-label="Close">×</button></div><div class="db" id="db"></div></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+
+<script src="../assets/data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
