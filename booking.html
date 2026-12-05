@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Book an appointment · Trichocunle Hair & Scalp Clinic</title>
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 body{background:var(--stone)}
@@ -20,18 +20,18 @@ body{background:var(--stone)}
 .svs{display:grid;gap:10px}
 .so{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;text-align:left;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;transition:.2s;width:100%}
 .so:hover{border-color:var(--sp3)}
-.so.on{border-color:var(--sp);background:#f1f2fa;box-shadow:inset 0 0 0 1px var(--sp)}
+.so.on{border-color:var(--sp);background:#f4f8f2;box-shadow:inset 0 0 0 1px var(--sp)}
 .so i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--stone2);display:grid;place-items:center}
 .so.on i{border-color:var(--sp);background:var(--sp)}.so.on i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .so b{font-weight:600;display:block}.so small{color:var(--soft);font-size:14px}
 .so .p{font-weight:600;white-space:nowrap;text-align:right}.so .p small{display:block;font-weight:400}
 .days{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;margin:0 -2px}
 .day{flex:none;scroll-snap-align:start;width:76px;min-height:92px;border-radius:18px;border:1px solid var(--line);background:#fff;cursor:pointer;font:inherit;color:inherit;display:grid;place-items:center;align-content:center;gap:2px;transition:.2s}
-.day small{font-size:13px;color:var(--soft)}.day b{font:400 30px/1 var(--serif)}
+.day small{font-size:13px;color:var(--soft)}.day b{font:700 30px/1 var(--sans);letter-spacing:-.025em}
 .day:disabled{opacity:.35;cursor:not-allowed}
 .day.on{background:var(--sp);color:#fff;border-color:var(--sp)}.day.on small{color:var(--acc)}
 .dnav{display:flex;justify-content:space-between;align-items:center;margin:8px 0 14px}
-.dnav b{font:400 24px var(--serif)}
+.dnav b{font:700 24px var(--sans);letter-spacing:-.025em}
 .dnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:18px}
 .times{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:20px}
 .tm{min-height:48px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 15px var(--sans);cursor:pointer;color:var(--ink)}
@@ -50,11 +50,11 @@ body{background:var(--stone)}
 .sum{position:sticky;top:100px;background:var(--sp);color:#eef3f1;border-radius:28px;overflow:hidden}
 .sum .im{height:170px;background:linear-gradient(140deg,var(--sp3),var(--sp));overflow:hidden}.sum .im img{width:100%;height:100%;object-fit:cover;opacity:.9}
 .sum .bd{padding:26px}
-.sum .kick{color:var(--acc)}
+.sum .kick{color:var(--acc);background:rgba(205,234,92,.12)}.sum .kick::before{background:var(--acc)}
 .sum h3{color:#fff;margin:6px 0 18px}
 .row{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid rgba(255,255,255,.1);font-size:15px}
 .row span:first-child{color:#a9bdb8}.row span:last-child{text-align:right}
-.tot{font:700 30px var(--sans);letter-spacing:-.03em;color:#fff}
+.tot{font:700 34px var(--sans);letter-spacing:-.025em;color:#fff}
 .sum .sm{font-size:13px;color:#a9bdb8;margin-top:14px}
 .pay{display:grid;gap:10px}
 .ok{text-align:center;padding:20px 0}
@@ -80,6 +80,7 @@ body{background:var(--stone)}
   </div>
 </main>
 
+<script src="assets/icons.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -94,7 +95,6 @@ const T=K.today();
 // first bookable day
 let d0=K.addDays(T,1);while(d0.getDay()===0)d0=K.addDays(d0,1);
 if(!st.date)st.date=K.ymd(d0);
-const qd=q.get('d');if(qd&&/^\d{4}-\d{2}-\d{2}$/.test(qd)){const dd=K.parse(qd);if(dd>=d0&&dd.getDay()!==0&&(dd-d0)/864e5<56){st.date=qd;st.wk=Math.floor((dd-K.addDays(T,1))/864e5/14)}}
 
 function sum(){
   const s=K.svc(st.sid);
@@ -187,7 +187,7 @@ function done(){
   <span class="ref">Booking reference ${ref}</span>
   <div class="ctas" style="justify-content:center;margin-top:10px"><a class="btn btn-p" href="index.html">Back to home</a><a class="btn btn-o" href="https://wa.me/${C.waIntl}">Message the clinic</a></div>
   <div class="mail"><div class="mh"><span>Automatic email sent to the clinic</span><b>New booking: ${e(f.name)} · ${K.fmtDate(st.date)}, ${K.fmtTime(st.time)}</b><span>To: ${C.email}</span></div>
-  <div class="mb">Hello Kune, a new appointment has just been booked online.<table>
+  <div class="mb">Hello Kunle, a new appointment has just been booked online.<table>
    <tr><td>Client</td><td>${e(f.name)} ${f.first==='Yes'?'(new client)':''}</td></tr><tr><td>Treatment</td><td>${e(s.name)} · ${K.naira(s.price)}</td></tr>
    <tr><td>When</td><td>${K.fmtDate(st.date)} at ${K.fmtTime(st.time)}</td></tr><tr><td>Contact</td><td>${e(f.phone)} · ${e(f.email)}</td></tr>
    <tr><td>Concern</td><td>${e(f.concern||'Not given')}</td></tr>${f.notes?`<tr><td>Notes</td><td>${e(f.notes)}</td></tr>`:''}</table>

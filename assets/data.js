@@ -3,14 +3,14 @@
    dashboard always looks "live". Bookings made on the public site are kept
    in localStorage and appear in the dashboard straight away. */
 (function () {
-  const K = (window.KUNE = {});
+  const K = (window.KUNE = window.KUNE || {});
 
   /* ---------- brand & clinic ---------- */
   K.clinic = {
     name: 'Trichocunle',
     long: 'Trichocunle Hair & Scalp Clinic',
-    lead: 'Kune Balogun',
-    leadShort: 'Kune',
+    lead: 'Adekunle Balogun',
+    leadShort: 'Kunle',
     city: 'Abuja',
     address: 'Wuse 2, Abuja, FCT',
     phone: '0807 715 5944',
@@ -177,7 +177,7 @@
     const condF = [['Traction alopecia', 5], ['Telogen effluvium', 2], ['Androgenetic alopecia', 2], ['Dandruff & seborrhoeic dermatitis', 2], ['CCCA', 1.2], ['Breakage & damage', 2], ['Postpartum hair loss', 1.4], ['Alopecia areata', 0.8]];
     const condM = [['Androgenetic alopecia', 6], ['Alopecia areata', 1.2], ['Dandruff & seborrhoeic dermatitis', 2], ['Telogen effluvium', 1]];
     const sources = [['Instagram', 38], ['Google', 22], ['Referral', 24], ['Walk-in', 6], ['TikTok', 10]];
-    const staff = ['Kune', 'Amaka'];
+    const staff = ['Kunle', 'Amaka'];
 
     const T = K.today();
     const start = K.addDays(T, -400);

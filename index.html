@@ -3,370 +3,281 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trichocunle Hair & Scalp Clinic · Trichologist in Wuse 2, Abuja</title>
-<meta name="description" content="Trichocunle Hair & Scalp Clinic in Wuse 2, Abuja. Specialist diagnosis and treatment of hair loss, thinning edges and scalp conditions in African hair. Book online.">
-<link rel="preload" href="assets/fonts/bodoni-moda-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<title>Trichocunle Hair & Scalp Clinic · Trichologist Adekunle Balogun, Abuja</title>
+<meta name="description" content="Trichocunle Hair & Scalp Clinic in Wuse 2, Abuja, led by trichologist Adekunle Balogun. Diagnosis and treatment of hair loss, thinning edges and scalp conditions. Book online.">
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* hero */
-.hero{background:var(--sp) var(--adire);color:#fff;position:relative;overflow:hidden;padding:clamp(40px,5vw,72px) 0 0}
-.hero::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.08) 30%,transparent)}
-.hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(30px,5vw,80px);align-items:end;position:relative}
-.hero .tx{padding-bottom:clamp(120px,12vw,170px)}
-.hero h1{font-size:clamp(50px,7.4vw,116px);line-height:.94;letter-spacing:-.035em}
-.hero h1 span{white-space:nowrap}
-.hero h1 span{display:block;overflow:hidden;padding-bottom:.06em}
-.hero h1 span i{display:block;font-style:normal;animation:up 1.2s cubic-bezier(.2,.8,.2,1) both}
-.hero h1 span:nth-child(2) i{animation-delay:.12s}.hero h1 span:nth-child(3) i{animation-delay:.24s}
-.hero h1 em{color:#f08a70}
-@keyframes up{from{transform:translateY(105%)}}
-.hero .lede{color:var(--lilac);margin:30px 0 38px;max-width:50ch;animation:fade 1.2s .5s both}
-.hero .ctas{animation:fade 1.2s .65s both}
-@keyframes fade{from{opacity:0;transform:translateY(14px)}}
-.hero .kick{color:#f08a70;animation:fade 1s .1s both}
-.arch{position:relative;align-self:stretch;min-height:560px;animation:fade 1.4s .2s both}
-.arch .fr{position:absolute;inset:0 0 0 6%;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(170deg,var(--sp3),var(--night))}
-.arch .fr img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;transform:scale(1.08);transition:transform 2s cubic-bezier(.2,.8,.2,1)}
-.arch .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,12,36,.55))}
-.arch .ring{position:absolute;inset:-28px -28px 0 calc(6% - 28px);border-radius:999px 999px 0 0;border:1px solid rgba(255,255,255,.14);border-bottom:0;pointer-events:none}
-.lens{position:absolute;left:-9%;bottom:20%;width:clamp(150px,15vw,210px);aspect-ratio:1;border-radius:50%;background-size:520%;background-position:48% 9%;box-shadow:0 0 0 6px rgba(255,255,255,.95),0 30px 60px -20px rgba(0,0,0,.6);background-color:var(--sp3);animation:fade 1.2s .9s both}
-.lens svg{position:absolute;inset:-26px;width:calc(100% + 52px);height:calc(100% + 52px);animation:spin 80s linear infinite}
+.hero{padding:clamp(36px,5vw,72px) 0 clamp(56px,6vw,88px);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(38px,4.7vw,64px)}
+.hero .lede{margin:22px 0 32px}
+.proof{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px 26px;margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.proof div{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}
+.proof b{display:block;color:var(--ink);font-size:15px}
+.proof .ic{width:22px;height:22px;color:var(--sp3)}
+.lens{position:relative;aspect-ratio:1;width:100%;max-width:540px;justify-self:end}
+.lens .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 140s linear infinite}
+.lens .ph{position:absolute;inset:7%;border-radius:50%;overflow:hidden;background:linear-gradient(140deg,var(--sp3),var(--sp));box-shadow:0 40px 80px -30px rgba(12,42,38,.5)}
+.lens .ph img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px 12px 12px;box-shadow:0 18px 40px -18px rgba(15,26,23,.3);font-size:12.5px;color:var(--soft);animation:float 7s ease-in-out infinite}
+.chip .ci{width:38px;height:38px;border-radius:11px;background:#eaf3d3;color:var(--sp3);display:grid;place-items:center;flex:none}
+.chip b{display:block;font-size:17px;color:var(--ink);letter-spacing:-.02em;line-height:1.25}
+.chip i{font-style:normal;color:#2f8a57;font-weight:700}
+.chip.c1{top:10%;left:-6%}.chip.c2{bottom:12%;left:-8%;animation-delay:-2.5s}.chip.c3{top:46%;right:-4%;animation-delay:-5s}
 @keyframes spin{to{transform:rotate(360deg)}}
-.lens b{position:absolute;left:calc(100% + 24px);top:14%;white-space:nowrap;font:600 12.5px var(--sans);color:#fff;background:rgba(8,12,36,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);padding:8px 12px;border-radius:999px}
-.stat{position:absolute;right:-2%;top:16%;background:#fff;color:var(--ink);border-radius:20px;padding:16px 18px;width:200px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55);animation:fade 1.2s 1.05s both}
-.stat small{font-size:12px;color:var(--soft);font-weight:600}
-.stat strong{display:block;font:700 30px/1.1 var(--sans);letter-spacing:-.03em;margin:4px 0 6px}
-.stat svg{width:100%;height:38px}
-.stat i{font-style:normal;color:#1f8a52;font-weight:700;font-size:12.5px}
-/* booking bar */
-.bbar{position:relative;z-index:3;margin-top:-62px}
-.bbar form{background:#fff;border-radius:24px;box-shadow:0 40px 80px -40px rgba(18,26,77,.5),0 0 0 1px var(--line);display:grid;grid-template-columns:1.4fr 1fr 1fr auto;align-items:stretch;padding:10px}
-.bbar label{display:grid;gap:2px;padding:12px 22px;border-right:1px solid var(--line);cursor:pointer}
-.bbar label:nth-child(3){border:0}
-.bbar small{font-size:12px;font-weight:700;color:var(--soft)}
-.bbar select,.bbar input{border:0;font:600 16px var(--sans);color:var(--ink);background:transparent;padding:4px 0;min-height:32px;width:100%;outline:none;cursor:pointer;-webkit-appearance:none;appearance:none}
-.bbar .btn{border-radius:16px;min-height:auto;padding:0 32px}
-@media(max-width:900px){.bbar form{grid-template-columns:1fr 1fr}.bbar label:first-child{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.bbar label:nth-child(2){border-right:1px solid var(--line)}.bbar .btn{grid-column:1/-1;min-height:56px;margin-top:8px}}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .tx{padding-bottom:0}.arch{min-height:0;aspect-ratio:4/4.6;max-width:520px;width:88%;margin:20px auto 0;justify-self:center}.hero{padding-bottom:0}.bbar{margin-top:-40px}.stat{right:-6%;width:170px}.lens{left:-8%}}
-@media(max-width:520px){.lens b{display:none}.stat{top:8%;padding:12px 14px;width:150px}.stat strong{font-size:26px}.stat svg{height:28px}}
-/* trust */
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:56px 0 0}
-.trust div{display:flex;gap:14px;align-items:flex-start;font-size:14.5px;color:var(--soft)}
-.trust b{display:block;color:var(--ink);font-size:15px}
-.trust svg{width:26px;height:26px;color:var(--sp3);flex:none;margin-top:2px}
-@media(max-width:900px){.trust{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.trust{grid-template-columns:1fr}}
-/* statement */
-.stmt{font:400 clamp(30px,3.9vw,58px)/1.18 var(--serif);letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
-.stmt .pi{display:inline-block;width:1.7em;height:.86em;border-radius:999px;background:var(--sp3) center/cover;vertical-align:-.06em;margin:0 .08em}
-.stmt em{color:var(--acc)}
-.stmt-w{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:60px;align-items:end}
-.stmt-w aside{color:var(--soft);border-left:1px solid var(--line);padding-left:28px}
-.stmt-w aside b{display:block;font:400 64px/1 var(--serif);color:var(--ink);margin-bottom:8px}
-@media(max-width:900px){.stmt-w{grid-template-columns:1fr}.stmt-w aside{border:0;padding:0;display:flex;gap:30px}}
-/* concerns explorer */
-.cx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,80px);align-items:start}
-.cl{border-top:1px solid var(--line)}
-.cl button{display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;width:100%;padding:22px 4px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--soft);transition:color .3s,padding .3s}
-.cl button small{font:600 13px var(--sans);color:var(--soft)}
-.cl button span{font:400 clamp(26px,2.6vw,38px)/1.1 var(--serif);letter-spacing:-.015em}
-.cl button svg{width:22px;height:22px;opacity:0;transform:translateX(-8px);transition:.3s;color:var(--acc)}
-.cl button.on,.cl button:hover{color:var(--ink);padding-left:12px}
-.cl button.on svg,.cl button:hover svg{opacity:1;transform:none}
-.cl button.on span{font-style:italic}
-.cp{position:sticky;top:120px;border-radius:28px;overflow:hidden;background:var(--sp);color:#fff;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end}
-.cp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.4s}
-.cp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,26,77,0) 20%,rgba(8,12,36,.92))}
-.cp .in{position:relative;z-index:1;padding:34px}
-.cp h3{font-size:clamp(30px,2.8vw,42px);margin-bottom:12px}
-.cp p{color:#d7daf0;max-width:46ch}
-.cp .tg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
-.cp .tg span{font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}
-@media(max-width:900px){.cx{grid-template-columns:1fr}.cp{position:relative;top:0;min-height:440px;order:-1}}
-/* method */
-.mt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.14)}
-.mt div{padding:36px 28px 10px 0;position:relative}
-.mt div+div{padding-left:28px;border-left:1px solid rgba(255,255,255,.14)}
-.mt svg{width:64px;height:64px;margin-bottom:28px}
-.mt b{display:block;font:400 34px/1.05 var(--serif);margin-bottom:12px}
-.mt b em{font-style:italic;color:#f08a70}
-.mt p{color:var(--lilac);font-size:15.5px}
-.mt small{display:block;margin-top:18px;font-weight:700;font-size:13px;color:#fff;opacity:.6}
-@media(max-width:980px){.mt{grid-template-columns:1fr 1fr}.mt div:nth-child(3){border-left:0;padding-left:0}.mt div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}}
-@media(max-width:560px){.mt{grid-template-columns:1fr}.mt div+div{border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.14)}}
-/* treatments carousel */
-.car{--pad:calc((100vw - min(var(--max),100vw))/2 + max(4.5vw,20px));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px var(--pad) 30px;margin:0 calc(50% - 50vw);scroll-padding-inline:var(--pad);scrollbar-width:none}
-.car::-webkit-scrollbar{display:none}
-.tcard{flex:none;width:clamp(280px,27vw,380px);scroll-snap-align:start;text-decoration:none;display:flex;flex-direction:column;gap:18px}
-.tcard .im{aspect-ratio:3/3.9;border-radius:200px 200px 22px 22px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sp3),var(--sp))}
-.tcard:nth-child(even) .im{border-radius:22px}
-.tcard .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.tcard:hover .im img{transform:scale(1.07)}
-.tcard .pr{position:absolute;left:16px;bottom:16px;background:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13.5px;white-space:nowrap}
-.tcard .cat{font-size:13px;font-weight:700;color:var(--acc)}
-.tcard h3{font-size:clamp(26px,2.2vw,32px);margin:4px 0 8px}
-.tcard p{color:var(--soft);font-size:15px}
-.cnav{display:flex;gap:10px}
-.cnav button{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center;transition:.25s}
-.cnav button:hover{background:var(--sp);color:#fff;border-color:var(--sp)}
-.cnav svg{width:20px;height:20px}
-/* african hair */
-.af{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(30px,6vw,96px);align-items:center}
-.af .pic{position:relative;aspect-ratio:4/5}
-.af .pic .a{position:absolute;inset:0 18% 12% 0;border-radius:999px 999px 24px 24px;overflow:hidden;background:var(--sp3)}
-.af .pic .b{position:absolute;right:0;bottom:0;width:48%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--stone);background:var(--sp)}
-.af .pic img{width:100%;height:100%;object-fit:cover}
-.af .pic .seal{position:absolute;left:-14px;top:12%;width:120px;height:120px}
-.pts{display:grid;grid-template-columns:1fr 1fr;gap:34px 30px;margin-top:44px}
-.pts b{display:block;font:400 24px/1.15 var(--serif);margin-bottom:8px}
-.pts p{color:var(--soft);font-size:15.5px}
-.pts div{border-top:1px solid var(--stone2);padding-top:20px}
-@media(max-width:900px){.af{grid-template-columns:1fr}.af .pic{max-width:520px}}
-@media(max-width:560px){.pts{grid-template-columns:1fr}}
-/* report */
-.rp{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,96px);align-items:center}
-.rcard{background:#fff;border-radius:28px;box-shadow:0 50px 100px -50px rgba(18,26,77,.45),0 0 0 1px var(--line);padding:clamp(22px,3vw,36px);position:relative}
-.rcard .hd2{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
-.rcard .hd2 b{font:500 22px var(--serif)}
-.rcard .hd2 small{color:var(--soft);font-size:13px}
-.rz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.rz div{background:var(--stone);border-radius:16px;padding:14px}
-.rz small{font-size:12px;color:var(--soft);font-weight:600}
-.rz strong{display:block;font:700 26px/1.15 var(--sans);letter-spacing:-.02em;margin-top:4px}
-.rz i{font-style:normal;font-size:12.5px;font-weight:700;color:#1f8a52}
-.rfig{position:relative;height:200px}
-.rfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.rcard .note{font-size:12.5px;color:var(--soft);margin-top:14px}
-@media(max-width:900px){.rp{grid-template-columns:1fr}}
-@media(max-width:480px){.rz strong{font-size:22px}}
-/* meet kune */
-.mk{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,96px);align-items:center}
-.mk .por{aspect-ratio:4/5;border-radius:999px 999px 28px 28px;overflow:hidden;position:relative;background:linear-gradient(160deg,var(--sp3),var(--sp))}
-.mk .por img{width:100%;height:100%;object-fit:cover}
-.mk .por small{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(255,255,255,.92);border-radius:14px;padding:10px 14px;font-size:12.5px;color:var(--soft)}
-.mk blockquote{margin:0;font:400 clamp(30px,3.4vw,50px)/1.18 var(--serif);letter-spacing:-.02em;text-wrap:balance}
-.mk blockquote::before{content:"“";display:block;font-size:2.2em;line-height:.6;color:var(--acc);margin-bottom:10px}
-.mk .sig{display:flex;align-items:center;gap:16px;margin:34px 0 30px}
-.mk .sig b{display:block;font:italic 400 28px var(--serif)}
-.mk .sig small{color:var(--soft)}
-@media(max-width:900px){.mk{grid-template-columns:1fr}.mk .por{max-width:420px}}
+@keyframes float{50%{transform:translateY(-7px)}}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.lens{justify-self:center;max-width:420px}.chip.c1{left:0}.chip.c2{left:0}.chip.c3{right:0}}
+@media(max-width:600px){.proof{grid-template-columns:1fr}}
+@media(max-width:480px){.chip{padding:8px 12px 8px 8px}.chip .ci{width:30px;height:30px}.chip b{font-size:14px}.chip.c3{top:auto;bottom:-3%;right:2%}.chip.c2{bottom:14%}}
+/* conditions */
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cg a{display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:var(--r);background:#fff;border:1px solid var(--line);text-decoration:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cg a:hover{border-color:var(--sp3);box-shadow:0 20px 40px -28px rgba(12,42,38,.45);transform:translateY(-2px)}
+.cg .ib{width:44px;height:44px;border-radius:12px;background:#eaf3d3;color:var(--sp3);display:grid;place-items:center;margin-bottom:6px}
+.cg .ib .ic{width:22px;height:22px}
+.cg b{font-size:17px;letter-spacing:-.02em}
+.cg p{font-size:14.5px;color:var(--soft);flex:1}
+.cg span.go{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--sp3)}
+.cg span.go .ic{width:16px;height:16px}
+@media(max-width:1000px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cg{grid-template-columns:1fr}}
+/* journey */
+.jr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.jr>div{background:var(--sp2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:26px}
+.jr .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.jr .ib{width:48px;height:48px;border-radius:14px;background:rgba(205,234,92,.12);color:var(--acc);display:grid;place-items:center}
+.jr .ib .ic{width:24px;height:24px}
+.jr .n{font-size:13px;font-weight:700;color:#7f9792}
+.jr b{display:block;font-size:19px;letter-spacing:-.02em;margin-bottom:8px;color:#fff}
+.jr p{color:#a9bdb8;font-size:14.5px}
+.jr small{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:12.5px;font-weight:600;color:var(--acc)}
+.jr small .ic{width:14px;height:14px}
+@media(max-width:900px){.jr{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.jr{grid-template-columns:1fr}}
+/* treatments */
+.tc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{border-radius:var(--r);overflow:hidden;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 30px 60px -34px rgba(12,42,38,.45)}
+.card .im{aspect-ratio:16/11;overflow:hidden;background:linear-gradient(140deg,var(--sp3),var(--sp));position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .im img{transform:scale(1.05)}
+.card .tg{position:absolute;left:14px;top:14px;background:rgba(255,255,255,.94);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--sp3)}
+.card .bd{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:20px}
+.card p{color:var(--soft);font-size:14.5px;flex:1}
+.card .meta{display:flex;gap:16px;margin-top:8px;padding-top:16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--soft);align-items:center}
+.card .meta span{display:flex;gap:6px;align-items:center}
+.card .meta .ic{width:16px;height:16px;color:var(--sp3)}
+.card .meta b{color:var(--ink);font-size:16px;white-space:nowrap}
+.card .meta .go{margin-left:auto;width:38px;height:38px;border-radius:10px;background:var(--sp);color:#fff;display:grid;place-items:center;transition:.2s}
+.card:hover .go{background:var(--acc);color:var(--sp)}
+.card .go .ic{color:inherit}
+@media(max-width:980px){.tc{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.tc{grid-template-columns:1fr}}
+/* quiz */
+.quiz{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,64px);align-items:start}
+.quiz ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px}
+.quiz li{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--soft)}
+.quiz li .ic{width:18px;height:18px;color:var(--sp3)}
+.qbox{background:#fff;border-radius:24px;padding:clamp(24px,3vw,36px);box-shadow:0 30px 70px -40px rgba(12,42,38,.35);border:1px solid var(--line)}
+.qprog{height:4px;background:var(--stone);border-radius:4px;overflow:hidden;margin-bottom:24px}.qprog span{display:block;height:100%;background:var(--sp3);transition:width .5s}
+.qbox .qn{font-size:13px;font-weight:700;color:var(--sp3);margin-bottom:6px}
+.qbox h3{font-size:22px;margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;font:500 15.5px var(--sans);color:var(--ink);cursor:pointer;transition:.2s}
+.opt:hover{border-color:var(--sp3);background:var(--stone)}
+.opt .ic{width:18px;height:18px;color:var(--faint)}
+.opt:hover .ic{color:var(--sp3)}
+.qres .tag{display:inline-flex;align-items:center;gap:6px;background:#eaf3d3;color:var(--sp3);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;margin-bottom:12px}
+.qres .tag .ic{width:15px;height:15px}
+.qres p{color:var(--soft);margin:12px 0 22px}
+.qnote{font-size:13px;color:var(--faint);margin-top:16px}
+@media(max-width:900px){.quiz{grid-template-columns:1fr}}
+/* clinic */
+.mos{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+.mos div{border-radius:var(--r);overflow:hidden;background:linear-gradient(140deg,var(--sp3),var(--sp))}
+.mos div:first-child{grid-row:span 2}
+.mos img{width:100%;height:100%;object-fit:cover}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px}
+.feat div{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.feat .ib{width:44px;height:44px;border-radius:12px;background:var(--stone);color:var(--sp3);display:grid;place-items:center}
+.feat .ib .ic{width:22px;height:22px}
+.feat b{display:block;font-size:16px;margin-bottom:4px;letter-spacing:-.01em}
+.feat p{color:var(--soft);font-size:14.5px}
+@media(max-width:900px){.mos{grid-template-columns:1fr 1fr;grid-template-rows:220px 170px 170px}.mos div:first-child{grid-column:span 2;grid-row:auto}.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.feat{grid-template-columns:1fr}}
 /* reviews */
-.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.rvw figure{margin:0;padding:34px;border-radius:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:24px}
-.rvw blockquote{margin:0;font:400 23px/1.35 var(--serif);color:#fff}
-.rvw figcaption{display:flex;gap:12px;align-items:center;margin-top:auto;font-size:14px;color:var(--lilac)}
-.rvw .av{width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font:500 18px var(--serif)}
-.stars{color:#f08a70;letter-spacing:4px}
-.ig{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;padding:26px 30px;border-radius:24px;background:linear-gradient(120deg,rgba(232,104,74,.18),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.12)}
-.ig .n{font:400 52px/1 var(--serif)}
-.ig p{color:var(--lilac)}.ig p b{color:#fff}
-.sample{font-size:13px;color:#8d93b8;margin-top:18px}
-@media(max-width:900px){.rvw{grid-template-columns:1fr}.ig{grid-template-columns:1fr}}
+.rvw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.rvw figure{margin:0;background:var(--sp2);border:1px solid rgba(255,255,255,.07);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:18px}
+.stars{display:flex;gap:3px;color:var(--acc)}
+.stars .ic{width:16px;height:16px;fill:currentColor}
+.rvw blockquote{margin:0;font-size:16.5px;line-height:1.6;color:#e3ece9}
+.rvw figcaption{font-size:13.5px;color:#a9bdb8;display:flex;align-items:center;gap:12px;margin-top:auto}
+.rvw .av{width:40px;height:40px;border-radius:50%;background:var(--sp3);display:grid;place-items:center;color:var(--acc);font-weight:700}
+.rvw figcaption b{color:#fff;font-weight:600}
+.ig{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;margin-top:18px;padding:22px 26px;border-radius:var(--r);border:1px solid rgba(255,255,255,.1)}
+.ig>span{display:flex;align-items:center;gap:14px;color:#a9bdb8}
+.ig b{color:#fff}
+.ig .ib{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#f9ce34,#ee2a7b,#6228d7);color:#fff;display:grid;place-items:center;flex:none}
+.ig .ib .ic{width:24px;height:24px}
+.sample{font-size:12.5px;color:#7f9792;margin-top:14px}
+@media(max-width:900px){.rvw{grid-template-columns:1fr}}
 /* faq */
-.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,96px)}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,72px)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:28px 0;font:400 clamp(22px,2vw,28px)/1.2 var(--serif)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 0;font-size:17.5px;font-weight:600;letter-spacing:-.015em}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary i{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);flex:none;position:relative;transition:.3s}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:1.5px;background:currentColor;transform:translate(-50%,-50%);transition:.3s}
-.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
-.faq details[open] summary i{background:var(--sp);color:#fff;border-color:var(--sp)}
-.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
-.faq details p{padding:0 60px 28px 0;color:var(--soft);max-width:64ch}
+.faq summary .ic{width:20px;height:20px;color:var(--sp3);transition:transform .3s}
+.faq details[open] summary .ic{transform:rotate(45deg)}
+.faq details p{padding:0 40px 22px 0;color:var(--soft);max-width:62ch}
+.help{margin-top:26px;display:grid;gap:10px}
+.help a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:15px;transition:.2s}
+.help a:hover{border-color:var(--sp3)}
+.help a .ic{width:20px;height:20px;color:var(--sp3)}
+.help small{display:block;font-weight:500;color:var(--soft);font-size:13px}
 @media(max-width:900px){.faq{grid-template-columns:1fr}}
-/* final */
-.fin{position:relative;color:#fff;overflow:hidden;background:var(--night)}
-.fin img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
-.fin::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,12,36,.95) 25%,rgba(18,26,77,.4));z-index:1}
-.fin .wrap{position:relative;z-index:2;padding-top:clamp(90px,12vw,180px);padding-bottom:clamp(90px,12vw,180px)}
-.fin h2{font-size:clamp(46px,6.4vw,100px);max-width:12ch}
-.fin p{color:var(--lilac);margin:24px 0 36px;max-width:46ch;font-size:18px}
 </style>
 </head>
 <body data-page="home">
 
 <section class="hero">
   <div class="wrap">
-    <div class="tx">
-      <p class="kick">Trichologist-led clinic · Wuse 2, Abuja</p>
-      <h1><span><i>Hair loss,</i></span><span><i><em>understood.</em></i></span><span><i>Then treated.</i></span></h1>
-      <p class="lede">Thinning edges, shedding, bald patches or a scalp that won't stop itching. We examine your hair under 200× magnification, find the real cause, and treat it with a plan we measure until it works.</p>
-      <div class="ctas"><a class="btn btn-a" href="booking.html">Book a consultation <span class="ar"></span></a><a class="btn btn-g" href="#concerns">What we treat</a></div>
+    <div>
+      <p class="kick">Trichologist-led clinic in Wuse 2, Abuja</p>
+      <h1>Hair loss has a cause. <em>We find it, then we treat it.</em></h1>
+      <p class="lede">Thinning edges, shedding, patches or a scalp that won't stop itching. We examine your hair and scalp under magnification, find out why it is happening, and build a treatment plan we measure every step of the way.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="booking.html" data-i="calendar-check">Book a consultation</a>
+        <a class="btn btn-o" href="#check" data-i="scan-search">Take the 1-minute hair check</a>
+      </div>
+      <div class="proof" id="proof"></div>
     </div>
-    <div class="arch" aria-hidden="true">
-      <span class="ring"></span>
-      <div class="fr"><img id="hImg" alt=""></div>
-      <div class="lens" id="lens"><svg viewBox="0 0 100 100" id="lring"></svg><b>200× trichoscopy · crown</b></div>
-      <div class="stat"><small>Follicle density</small><strong>164<span style="font-size:.5em"> / cm²</span></strong><svg viewBox="0 0 160 38" preserveAspectRatio="none"><path d="M0 34 C30 32 40 26 60 24 S100 14 120 10 150 4 160 3" fill="none" stroke="#2a3a92" stroke-width="2"/><path d="M0 34 C30 32 40 26 60 24 S100 14 120 10 150 4 160 3 V38 H0Z" fill="rgba(42,58,146,.08)"/></svg><i>▲ 28% in 24 weeks</i></div>
+    <div class="lens" aria-hidden="true">
+      <svg class="ring" viewBox="0 0 400 400" id="ring"></svg>
+      <div class="ph"><img id="heroImg" alt=""></div>
+      <div class="chip c1"><span class="ci" data-i="scan-search"></span><span>Follicle density<b>164 / cm²</b><i>+18% in 12 weeks</i></span></div>
+      <div class="chip c2"><span class="ci" data-i="clipboard-list"></span><span>Treatment plan<b>Week 6 of 12</b></span></div>
+      <div class="chip c3"><span class="ci" data-i="droplet"></span><span>Scalp health<b>Balanced</b></span></div>
     </div>
   </div>
 </section>
 
-<div class="wrap bbar">
-  <form id="qb" aria-label="Quick booking">
-    <label><small>Treatment</small><select id="qs"></select></label>
-    <label><small>Preferred date</small><input type="date" id="qd"></label>
-    <label><small>Time of day</small><select id="qt"><option>Morning</option><option>Afternoon</option><option>Evening (till 6)</option></select></label>
-    <button class="btn btn-p">Check availability <span class="ar"></span></button>
-  </form>
-  <div class="trust" id="trust"></div>
-</div>
-
-<section class="band">
-  <div class="wrap stmt-w">
-    <p class="stmt rv-in">Most hair loss <span class="pi" id="pi1"></span> isn't solved by another oil or another stylist. It needs someone to <em>look closer</em> <span class="pi" id="pi2"></span>, find the cause and treat it properly.</p>
-    <aside class="rv-in rv-d1"><div><b>8.5K</b>people follow Kune on Instagram for honest hair advice</div><div style="margin-top:26px"><b>1:1</b>private consultations with the trichologist, never a sales pitch</div></aside>
-  </div>
-</section>
-
-<section class="band stoneb" id="concerns" style="padding-top:clamp(64px,8vw,120px)">
+<section class="band stoneb" id="conditions">
   <div class="wrap">
-    <div class="sh rv-in"><div><p class="kick">What we treat</p><h2>Every kind of hair loss. <em>Including yours.</em></h2></div><a class="lnk" href="services.html">All treatments & prices <span class="ar"></span></a></div>
-    <div class="cx">
-      <div class="cl rv-in" id="cl" role="tablist" aria-label="Conditions"></div>
-      <div class="cp rv-in rv-d1" id="cp" aria-live="polite"></div>
-    </div>
+    <div class="sh rv-in"><div><p class="kick">What we treat</p><h2>Every kind of hair loss, including the ones rarely explained.</h2></div><a class="lnk" href="services.html" data-i2="arrow-right">All treatments & prices</a></div>
+    <div class="cg rv-in" id="cg"></div>
   </div>
 </section>
 
 <section class="band dark">
   <div class="wrap">
-    <div class="sh rv-in"><div><p class="kick">The Trichocunle method</p><h2>Four steps from worry <em>to regrowth.</em></h2></div><p class="lede" style="max-width:40ch">No guesswork and no miracle products. A clinical process with measurements at every stage.</p></div>
-    <div class="mt rv-in" id="mt"></div>
-  </div>
-</section>
-
-<section class="band" style="overflow:hidden">
-  <div class="wrap">
-    <div class="sh rv-in"><div><p class="kick">Signature treatments</p><h2>Clinical care, <em>beautifully done.</em></h2></div><div class="cnav"><button id="cpv" aria-label="Previous treatments"></button><button id="cnx" aria-label="Next treatments"></button></div></div>
-    <div class="car rv-in" id="car" tabindex="0" aria-label="Treatments"></div>
-  </div>
-</section>
-
-<section class="band stoneb">
-  <div class="wrap af">
-    <div class="pic rv-in"><div class="a"><img id="af1" alt="Woman with braided hair"></div><div class="b"><img id="af2" alt="Natural afro hair"></div>
-      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="#e8684a"/><path id="sp" d="M60 60 m-42 0 a42 42 0 1 1 84 0 a42 42 0 1 1 -84 0" fill="none"/><text font-family="Manrope" font-weight="700" font-size="10.5" fill="#fff" letter-spacing="2.4"><textPath href="#sp">AFRO-TEXTURED HAIR · SPECIALISTS · </textPath></text><text x="60" y="70" text-anchor="middle" font-family="Bodoni Moda,serif" font-style="italic" font-size="30" fill="#fff">4C</text></svg></div>
-    <div class="rv-in rv-d1">
-      <p class="kick">Made for our hair</p>
-      <h2>Built for African hair, <em>and Abuja's climate.</em></h2>
-      <p class="lede" style="margin-top:22px">Most hair science was written for straight hair in cold countries. Our protocols start from the hair and habits of Nigerian women and men.</p>
-      <div class="pts" id="pts"></div>
-    </div>
+    <div class="sh rv-in"><div><p class="kick">How it works</p><h2>From first visit to visible regrowth.</h2><p class="lede">No guesswork and no miracle products. A clear process with measurements at every stage.</p></div></div>
+    <div class="jr rv-in" id="jr"></div>
   </div>
 </section>
 
 <section class="band">
-  <div class="wrap rp">
-    <div class="rv-in"><p class="kick">Measured results</p><h2>Progress you can see, <em>in numbers.</em></h2><p class="lede" style="margin-top:22px">Every client gets a baseline trichoscopy report. We photograph the same points at every review, so you'll know your treatment is working before you can see it in the mirror.</p><div class="ctas" style="margin-top:34px"><a class="btn btn-p" href="booking.html?s=map">Book a density mapping <span class="ar"></span></a></div></div>
-    <div class="rcard rv-in rv-d1"><div class="hd2"><span><b>Trichoscopy report</b><br><small>Sample client · Traction alopecia programme</small></span><small>Week 24 of 24</small></div>
-      <div class="rz"><div><small>Frontal hairline</small><strong>142</strong><i>▲ 31%</i></div><div><small>Crown</small><strong>164</strong><i>▲ 28%</i></div><div><small>Shaft diameter</small><strong>71µm</strong><i>▲ 9µm</i></div></div>
-      <div style="display:flex;gap:18px;font-size:12.5px;font-weight:700;margin-bottom:10px"><span style="color:#2a3a92">● Crown</span><span style="color:#e8684a">● Frontal hairline</span></div><div class="rfig" id="rfig"></div><p class="note">Illustrative sample report. Follicles per cm², measured at fixed points every 4–8 weeks.</p></div>
+  <div class="wrap">
+    <div class="sh rv-in"><div><p class="kick">Signature treatments</p><h2>Clinical care for hair that needs more than a salon.</h2></div><a class="lnk" href="services.html" data-i2="arrow-right">View all treatments</a></div>
+    <div class="tc" id="tc"></div>
   </div>
 </section>
 
-<section class="band stoneb">
-  <div class="wrap mk">
-    <div class="por rv-in"><img id="kImg" alt=""><small>Portrait placeholder. Kune's photo goes here.</small></div>
-    <div class="rv-in rv-d1"><p class="kick">Meet your trichologist</p>
-      <blockquote>Most people who sit in my chair have already spent a fortune on products that could never work, because nobody looked for the cause.</blockquote>
-      <div class="sig"><span><b>Kune Balogun</b><small>Founder & lead trichologist</small></span></div>
-      <a class="lnk" href="about.html">Read Kune's story <span class="ar"></span></a></div>
+<section class="band stoneb" id="check">
+  <div class="wrap quiz">
+    <div class="rv-in">
+      <p class="kick">Free hair check</p>
+      <h2>Not sure what you need? Start here.</h2>
+      <p class="lede" style="margin-top:16px">Answer four quick questions and we'll suggest the right first appointment.</p>
+      <ul id="qli"></ul>
+    </div>
+    <div class="qbox rv-in" id="quiz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="sh rv-in"><div><p class="kick">The clinic</p><h2>A calm, private space in the heart of Wuse 2.</h2></div><a class="lnk" href="contact.html" data-i2="arrow-right">Get directions</a></div>
+    <div class="mos rv-in"><div><img id="m1" alt="Scalp treatment in clinic"></div><div><img id="m2" alt="Client lounge"></div><div><img id="m3" alt="Scalp massage"></div><div><img id="m4" alt="Hair care products"></div><div><img id="m5" alt="Scalp assessment"></div></div>
+    <div class="feat rv-in" id="feat"></div>
   </div>
 </section>
 
 <section class="band dark">
   <div class="wrap">
-    <div class="sh rv-in"><div><p class="kick">Client stories</p><h2>What changes when you <em>finally get answers.</em></h2></div></div>
+    <div class="sh rv-in"><div><p class="kick">Client stories</p><h2>What changes when you finally get answers.</h2></div></div>
     <div class="rvw rv-in" id="rvw"></div>
-    <div class="ig rv-in"><span class="n">8.5K</span><p><b>Join the community on Instagram.</b> Daily hair-health tips, myth-busting and real client journeys from Kune.</p><a class="btn btn-a" id="igb" href="#">Follow @trichologist_trichocunle</a></div>
-    <p class="sample">Sample reviews shown in this preview. They'll be replaced with real client reviews from Google and Instagram.</p>
+    <div class="ig rv-in"><span><span class="ib" data-i="b-instagram"></span><span><b>8.5K people follow for honest hair advice.</b><br>Tips, myth-busting and real client journeys.</span></span><a class="btn btn-a" id="igb" href="#" data-i="b-instagram">Follow on Instagram</a></div>
+    <p class="sample">Sample reviews for this preview. They will be replaced with real client reviews from Google and Instagram.</p>
   </div>
 </section>
 
 <section class="band" id="faq">
   <div class="wrap faq">
-    <div class="rv-in"><p class="kick">Questions</p><h2>Before your <em>first visit.</em></h2><p class="lede" style="margin-top:22px">Anything else? Send us a message on WhatsApp and the team will reply during clinic hours.</p></div>
-    <div class="rv-in rv-d1" id="fq"></div>
+    <div class="rv-in"><p class="kick">FAQ</p><h2>Good to know before your first visit.</h2>
+      <div class="help" id="help"></div></div>
+    <div class="rv-in" id="fq"></div>
   </div>
 </section>
 
-<section class="fin">
-  <img id="fImg" alt="">
-  <div class="wrap"><p class="kick" style="color:#f08a70">Book your consultation</p><h2>Your first step is <em>a conversation.</em></h2><p>Sixty minutes with a trichologist, a full scalp examination and a written plan you take home. Book online in under two minutes.</p><div class="ctas"><a class="btn btn-a" href="booking.html?s=consult">Book a consultation <span class="ar"></span></a><a class="btn btn-g" id="waF" href="#">WhatsApp the clinic</a></div></div>
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta rv-in"><div><h2>Your first step is a conversation.</h2><p>Book a 60-minute trichology consultation online in under two minutes, or message us on WhatsApp.</p></div>
+      <div class="ctas"><a class="btn btn-a" href="booking.html" data-i="calendar-check">Book online</a><a class="btn btn-g" id="waCta" href="#" data-i="b-whatsapp">WhatsApp us</a></div></div>
+  </div>
 </section>
 
+<script src="assets/icons.js"></script>
 <script src="assets/data.js"></script>
 <script src="assets/site.js"></script>
 <script>
 {
-const K=KUNE,C=K.clinic,I=K.icon,e=K.esc,$=s=>document.getElementById(s);
-const arr=I.arrow.replace('<svg','<svg width="18" height="18"');
-document.querySelectorAll('.ar').forEach(a=>a.outerHTML=arr);
-$('hImg').src=K.img.hero;$('lens').style.backgroundImage=`url("${K.img.hero}")`;
-$('kImg').src=K.img.apply;$('fImg').src=K.img.massage;$('af1').src=K.img.braid;$('af2').src=K.img.afro;
-$('pi1').style.backgroundImage=`url("${K.img.manHair}")`;$('pi2').style.backgroundImage=`url("${K.img.scalp}")`;
-$('waF').href='https://wa.me/'+C.waIntl;$('igb').href=C.igUrl;
-let r='';for(let i=0;i<72;i++){const a=i*5*Math.PI/180,L=i%6===0?5:2.5;r+=`<line x1="${50+Math.cos(a)*49}" y1="${50+Math.sin(a)*49}" x2="${50+Math.cos(a)*(49-L)}" y2="${50+Math.sin(a)*(49-L)}" stroke="#fff" stroke-opacity="${i%6===0?.9:.5}" stroke-width=".6"/>`}
-$('lring').innerHTML=r;
+const K=KUNE,C=K.clinic,ic=K.ic,e=K.esc,$=s=>document.getElementById(s);
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',ic(el.dataset.i)));
+document.querySelectorAll('[data-i2]').forEach(el=>el.insertAdjacentHTML('beforeend',ic(el.dataset.i2)));
+$('heroImg').src=K.img.hero;$('waCta').href='https://wa.me/'+C.waIntl;$('igb').href=C.igUrl;
+$('proof').innerHTML=[['scan-search','Digital trichoscopy','Up to 200× imaging'],['sparkles','Afro-textured hair','4A to 4C, locs, relaxed'],['lock','Private care','One-to-one visits']].map(([i,t,s])=>`<div>${ic(i)}<span><b>${t}</b>${s}</span></div>`).join('');
 
-/* quick booking bar */
-$('qs').innerHTML=K.services.map(s=>`<option value="${s.id}">${e(s.name)} · ${K.naira(s.price)}</option>`).join('');
-let d=K.addDays(K.today(),1);if(d.getDay()===0)d=K.addDays(d,1);$('qd').value=K.ymd(d);$('qd').min=K.ymd(K.today());
-$('qb').onsubmit=ev=>{ev.preventDefault();location.href='booking.html?s='+$('qs').value+'&d='+$('qd').value};
-$('trust').innerHTML=[[I.lens,'Digital trichoscopy','Up to 200× scalp imaging'],[I.strand,'Afro-textured specialists','4A to 4C, locs and relaxed'],[I.shield,'Clinical-grade care','PRP, laser and medical referral'],[I.lock,'Private suites','Discreet one-to-one visits']].map(([i,t,s])=>`<div>${i}<span><b>${t}</b>${s}</span></div>`).join('');
+let r='<circle cx="200" cy="200" r="196" fill="none" stroke="#e6e3dc"/>';
+for(let i=0;i<120;i++){const a=i*3*Math.PI/180,L=i%10===0?14:i%5===0?9:5,R=196;r+=`<line x1="${200+Math.cos(a)*R}" y1="${200+Math.sin(a)*R}" x2="${200+Math.cos(a)*(R-L)}" y2="${200+Math.sin(a)*(R-L)}" stroke="${i%10===0?'#1d4d46':'#cfcac0'}" stroke-width="${i%10===0?1.4:1}"/>`}
+$('ring').innerHTML=r+'<circle cx="200" cy="4" r="4" fill="#cdea5c" stroke="#0c2a26"/>';
 
-/* concerns explorer */
-const CX=[['Traction alopecia','braid','Thinning edges and hairline from braids, wigs, weaves and tight styles. Caught early, it is very often reversible.',['Edges','Hairline','Reversible early'],'traction'],
-['Androgenetic alopecia','manHair','Gradual thinning at the crown or part line in men and women, usually genetic and hormonal.',['Crown','Part line','PRP & laser'],'prp'],
-['Telogen effluvium','afro2','Sudden heavy shedding two to three months after stress, illness, surgery or a crash diet.',['Shedding','Blood tests','Recovers well'],'consult'],
-['Postpartum hair loss','afro','Shedding in the months after having a baby. We reassure, test and speed up recovery.',['After birth','Hormonal','Gentle plan'],'consult'],
-['Alopecia areata','scalp','Round, smooth patches that appear suddenly. An autoimmune condition we manage with your doctor.',['Patches','Autoimmune','Medical referral'],'consult'],
-['CCCA','treatMan','Scarring hair loss that starts at the crown, common in women of African descent. Early diagnosis protects follicles.',['Crown','Scarring','Act early'],'consult'],
-['Dandruff & seborrhoeic dermatitis','wash','Flaking, itching and redness that keeps coming back. We treat the cause, not just the flakes.',['Itch','Flakes','Scalp clinic'],'derm'],
-['Breakage & damage','jars','Hair that snaps from relaxers, heat or colour before it can grow long.',['Relaxers','Heat','Bond repair'],'detox']];
-let cur=0;
-const drawC=()=>{
-  $('cl').innerHTML=CX.map((c,i)=>`<button class="${i===cur?'on':''}" role="tab" aria-selected="${i===cur}" data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${c[0]}</span>${I.arrow}</button>`).join('');
-  const c=CX[cur];
-  $('cp').innerHTML=`<img src="${K.img[c[1]]}" alt=""><div class="in"><h3>${c[0]}</h3><p>${c[2]}</p><div class="tg">${c[3].map(t=>`<span>${t}</span>`).join('')}</div><a class="btn btn-a" href="booking.html?s=${c[4]}">Book an assessment ${arr}</a></div>`;
-  $('cp').querySelector('img').onerror=function(){this.style.opacity=0};
-  $('cl').querySelectorAll('button').forEach(b=>{b.onclick=()=>{cur=+b.dataset.i;drawC();if(innerWidth<900)$('cp').scrollIntoView({behavior:'smooth',block:'center'})};b.onmouseenter=()=>{if(matchMedia('(hover:hover)').matches&&cur!==+b.dataset.i){cur=+b.dataset.i;drawC()}}});
+const ci={'Traction alopecia':['ribbon','traction'],'Androgenetic alopecia':['trending-down','prp'],'Telogen effluvium':['wind','consult'],'Alopecia areata':['circle-dashed','consult'],'CCCA':['shield-alert','consult'],'Dandruff & seborrhoeic dermatitis':['snowflake','derm'],'Breakage & damage':['scissors','detox'],'Postpartum hair loss':['baby','consult']};
+$('cg').innerHTML=K.conditions.map(([t,d])=>`<a href="booking.html?s=${ci[t][1]}"><span class="ib">${ic(ci[t][0])}</span><b>${e(t)}</b><p>${e(d)}</p><span class="go">Book an assessment ${ic('arrow-right')}</span></a>`).join('');
+
+$('jr').innerHTML=[['message-circle','Consult','We listen first: your history, health, diet, styling habits and what you have tried.','Day 1 · 60 min'],['microscope','Diagnose','Digital trichoscopy shows follicle density, miniaturisation and scalp health. Lab tests if needed.','Same visit'],['sparkles','Treat','A personal plan of in-clinic treatments such as PRP, laser or scalp therapy, plus a simple home routine.','Weeks 1–12'],['chart-line','Track','We re-measure the same points every 8–12 weeks and share before-and-after images with you.','Every review']].map(([i,t,p,s],n)=>`<div><div class="top"><span class="ib">${ic(i)}</span><span class="n">Step ${n+1}</span></div><b>${t}</b><p>${p}</p><small>${ic('clock')}${s}</small></div>`).join('');
+
+$('tc').innerHTML=['consult','prp','traction'].map(id=>{const s=K.svc(id);return `<a class="card rv-in" href="booking.html?s=${s.id}"><div class="im"><img src="${K.img[s.img]}" alt="" loading="lazy"><span class="tg">${s.cat}</span></div><div class="bd"><h3>${e(s.name)}</h3><p>${e(s.short)}</p><div class="meta"><span>${ic('clock')}${s.dur} min</span><span>from <b>${K.naira(s.price)}</b></span><span class="go">${ic('arrow-up-right')}</span></div></div></a>`}).join('');
+
+[['m1','treatMan'],['m2','lounge'],['m3','massage'],['m4','tonic'],['m5','scalp']].forEach(([id,k])=>{const im=$(id);im.src=K.img[k];im.loading='lazy'});
+$('feat').innerHTML=[['scan-search','Measured results','Baseline images and density readings, compared at every review.'],['shield-check','Medical approach','We work with doctors and refer for blood tests when the cause is internal.'],['lock','Total privacy','Private treatment rooms and discreet appointments.'],['calendar-check','Easy booking','Book online any time, with reminders before each visit.']].map(([i,t,d])=>`<div><span class="ib">${ic(i)}</span><span><b>${t}</b><p>${d}</p></span></div>`).join('');
+
+const star=ic('star');
+$('rvw').innerHTML=[['My edges were almost gone after years of braids. Six months later my hairline is back and I finally understand how to protect it.','Chiamaka O.','Traction alopecia programme'],['Three different salons sold me oils. Mr Balogun was the first person to actually look at my scalp under a camera and explain what was wrong.','Ibrahim M.','PRP course'],['The shedding after my baby frightened me. They tested, reassured me and gave me a plan. The monthly photos kept me going.','Halima A.','Postpartum hair loss']].map(([q,n,t])=>`<figure><span class="stars">${star.repeat(5)}</span><blockquote>“${q}”</blockquote><figcaption><span class="av">${n[0]}</span><span><b>${n}</b><br>${t}</span></figcaption></figure>`).join('');
+
+$('help').innerHTML=`<a href="https://wa.me/${C.waIntl}">${ic('b-whatsapp')}<span>Chat on WhatsApp<small>${C.whatsapp} · replies in clinic hours</small></span></a><a href="tel:${C.phoneIntl}">${ic('phone')}<span>Call the clinic<small>${C.phone}</small></span></a>`;
+$('fq').innerHTML=[['What is a trichologist?','A trichologist specialises in the health of the hair and scalp. We diagnose the cause of hair loss and scalp problems and treat them with clinical therapies, working alongside doctors when a medical cause needs investigating.'],['How long until I see results?','Hair grows about 1 cm a month, so most clients see less shedding within 6–8 weeks and visible regrowth between 3 and 6 months. We measure progress so you are never guessing.'],['Can you help with thinning edges from braids?','Yes. Traction alopecia is one of the most common conditions we treat. Caught early, it is very often reversible. We also show you how to keep wearing protective styles safely.'],['Is PRP painful?','We numb the scalp first. Most clients describe pressure and mild stinging for a few minutes, and return to work the same day.'],['How much does a consultation cost?','A full trichology consultation is ₦35,000 and is deducted if you start a programme within 30 days.'],['How do I pay?','Bank transfer, POS or card at the clinic. A deposit secures PRP and programme bookings. You receive a receipt by email.']].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}${ic('plus')}</summary><p>${a}</p></details>`).join('');
+
+/* quiz */
+$('qli').innerHTML=['Takes about a minute','Suggests the right first appointment','No sign-up needed'].map(t=>`<li>${ic('check')}${t}</li>`).join('');
+const Q=[['Where are you noticing the change?',['Edges or hairline','Crown or part line','All over / heavy shedding','Patches','Itchy or flaking scalp']],['How long has it been happening?',['Less than 3 months','3 to 12 months','More than a year']],['Which of these apply?',['I wear braids, wigs or weaves often','I had a baby, illness or big stress recently','It runs in my family','None of these']],['Have you seen a specialist before?',['No, this is my first time','Yes, but it didn’t help','Yes, I’m continuing treatment']]];
+const ans=[];const box=$('quiz');
+const show=i=>{
+  if(i<Q.length){box.innerHTML=`<div class="qprog"><span style="width:${i/Q.length*100}%"></span></div><p class="qn">Question ${i+1} of ${Q.length}</p><h3>${Q[i][0]}</h3><div class="opts">${Q[i][1].map((o,j)=>`<button class="opt" data-j="${j}">${o}${ic('arrow-right')}</button>`).join('')}</div>`;
+    box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[i]=+b.dataset.j;show(i+1)});return}
+  let id='consult',why='A full consultation with trichoscopy is the right first step. We will find the cause and plan treatment together.';
+  if(ans[0]===4){id='derm';why='Your answers point to a scalp condition such as seborrhoeic dermatitis. Our scalp clinic treats the cause, not just the flakes.'}
+  else if(ans[0]===0&&ans[2]===0){why='This sounds like traction alopecia, which is very often reversible when caught early. Start with a consultation; most clients continue on our 12-week recovery programme.'}
+  else if(ans[3]===2){id='review';why='You are already on a plan, so a follow-up review with new trichoscopy images is the best next step.'}
+  else if(ans[0]===1&&ans[2]===2){why='Gradual thinning that runs in the family is often androgenetic alopecia. It responds well to PRP and laser once confirmed at consultation.'}
+  else if(ans[2]===1){why='Shedding after a big life event is usually telogen effluvium. It often settles, but blood tests and a plan help it recover faster.'}
+  const s=K.svc(id);
+  box.innerHTML=`<div class="qprog"><span style="width:100%"></span></div><div class="qres"><span class="tag">${ic('badge-check')}Suggested first appointment</span><h3>${s.name}</h3><p>${why}</p><div class="ctas"><a class="btn btn-p" href="booking.html?s=${s.id}">${ic('calendar-check')}Book · ${K.naira(s.price)}</a><button class="btn btn-o" id="redo">Start again</button></div><p class="qnote">General guidance, not a medical diagnosis.</p></div>`;
+  $('redo').onclick=()=>{ans.length=0;show(0)};
 };
-drawC();
-
-/* method */
-const ill=[
-'<circle cx="32" cy="32" r="31" fill="none" stroke="#f08a70"/><path d="M18 26h22a4 4 0 014 4v8a4 4 0 01-4 4H30l-7 6v-6h-5a4 4 0 01-4-4v-8a4 4 0 014-4z" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="24" cy="34" r="1.6" fill="#fff"/><circle cx="29" cy="34" r="1.6" fill="#fff"/><circle cx="34" cy="34" r="1.6" fill="#fff"/>',
-'<circle cx="32" cy="32" r="31" fill="none" stroke="#f08a70"/><circle cx="29" cy="29" r="12" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M38 38l10 10" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M25 35c0-5 2-6 2-10M31 35c0-5 2-6 2-10" stroke="#f08a70" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
-'<circle cx="32" cy="32" r="31" fill="none" stroke="#f08a70"/><path d="M32 16c6 9 10 14 10 20a10 10 0 01-20 0c0-6 4-11 10-20z" fill="none" stroke="#fff" stroke-width="1.4"/><path d="M27 37a5 5 0 005 5" stroke="#f08a70" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
-'<circle cx="32" cy="32" r="31" fill="none" stroke="#f08a70"/><path d="M17 44h30" stroke="#fff" stroke-width="1.4"/><path d="M19 40l8-7 6 4 12-14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="45" cy="23" r="2.5" fill="#f08a70"/>'];
-$('mt').innerHTML=[['Listen','Your history, health, diet, styling habits and everything you have already tried.','Day 1 · 60 min'],['Look','Digital trichoscopy shows density, miniaturisation and scalp health. Lab tests if needed.','Day 1'],['Treat','A personal plan of PRP, laser or scalp therapy, with a simple routine for home.','Weeks 1–12'],['Measure','We re-image the same points every few weeks and share the comparison with you.','Every 4–8 weeks']].map(([t,p,s],i)=>`<div><svg viewBox="0 0 64 64">${ill[i]}</svg><b><em>${t}.</em></b><p>${p}</p><small>${s}</small></div>`).join('');
-
-/* treatments carousel */
-const car=$('car');
-car.innerHTML=['consult','prp','traction','detox','laser','micro','men','derm','member'].map(id=>{const s=K.svc(id);return `<a class="tcard" href="booking.html?s=${s.id}"><div class="im"><img src="${K.img[s.img]}" alt="" loading="lazy"><span class="pr">${K.naira(s.price)}${s.unit||''}</span></div><div><span class="cat">${s.cat} · ${s.dur} min</span><h3>${e(s.name)}</h3><p>${e(s.short)}</p></div></a>`}).join('');
-$('cpv').innerHTML=I.arrow.replace('<svg','<svg style="transform:scaleX(-1)"');$('cnx').innerHTML=I.arrow;
-const step=()=>car.querySelector('.tcard').offsetWidth+22;
-$('cpv').onclick=()=>car.scrollBy({left:-step(),behavior:'smooth'});$('cnx').onclick=()=>car.scrollBy({left:step(),behavior:'smooth'});
-car.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')$('cnx').click();if(ev.key==='ArrowLeft')$('cpv').click()});
-
-$('pts').innerHTML=[['Braids, wigs & weaves','Tension and glue are the biggest cause of thinning edges we see. We help you keep your styles, safely.'],['Relaxers & heat','Chemical and heat damage, treated with bond repair and a realistic plan for length.'],['Harmattan & hard water','Dry dusty air and borehole water strip the scalp. Your routine is adjusted to the season.'],['Hormones & life events','Childbirth, fibroids, thyroid and stress all show up in the hair. We test, and refer when needed.']].map(([t,p])=>`<div><b>${t}</b><p>${p}</p></div>`).join('');
-
-/* report chart */
-const rf=$('rfig');const rv=[110,112,117,121,128,133,139,142];const wk=[0,4,8,12,16,20,22,24];const rv2=[128,129,134,140,146,153,159,164];
-const drawR=()=>{const W=rf.clientWidth,H=rf.clientHeight,pl=34,pb=24,w=W-pl,h=H-pb-6,mn=100,mx=170,x=i=>pl+wk[i]/24*w,y=v=>6+h-(v-mn)/(mx-mn)*h;
- let s='';[100,120,140,160].forEach(v=>s+=`<line x1="${pl}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#ececf3"/><text x="${pl-8}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#8a8fa8" font-family="Manrope">${v}</text>`);
- [0,8,16,24].forEach(t=>s+=`<text x="${pl+t/24*w}" y="${H-4}" text-anchor="${t?t===24?'end':'middle':'start'}" font-size="11" fill="#8a8fa8" font-family="Manrope">Week ${t}</text>`);
- const P=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
- s+=`<path d="${P(rv2)}L${x(7)} ${6+h}L${x(0)} ${6+h}Z" fill="rgba(42,58,146,.07)"/><path d="${P(rv2)}" fill="none" stroke="#2a3a92" stroke-width="2.4"/><path d="${P(rv)}" fill="none" stroke="#e8684a" stroke-width="2.4"/>`;
- s+=`<circle cx="${x(7)}" cy="${y(164)}" r="5" fill="#2a3a92"/><circle cx="${x(7)}" cy="${y(142)}" r="5" fill="#e8684a"/>`;
- rf.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`};
-const ro=new ResizeObserver(drawR);ro.observe(rf);
-
-$('rvw').innerHTML=[['My edges were almost gone after years of braids. Six months later my hairline is back, and I finally understand how to protect it.','Chiamaka O.','Traction alopecia programme · Gwarinpa'],['Three different salons sold me oils. This was the first time anyone looked at my scalp under a camera and explained what was actually wrong.','Ibrahim M.','PRP course · Maitama'],['The shedding after my baby frightened me. They tested, reassured me and gave me a plan. The progress photos kept me going.','Halima A.','Postpartum hair loss · Asokoro']].map(([q,n,t])=>`<figure><span class="stars">★★★★★</span><blockquote>“${q}”</blockquote><figcaption><span class="av">${n[0]}</span><span><b style="color:#fff">${n}</b><br>${t}</span></figcaption></figure>`).join('');
-
-$('fq').innerHTML=[['What is a trichologist?','A trichologist specialises in the health of the hair and scalp. We diagnose why hair is thinning, breaking or falling out and treat it with clinical therapies, working with doctors when a medical cause needs investigating.'],['How long until I see results?','Hair grows about 1 cm a month. Most clients see less shedding within 6–8 weeks and visible regrowth between 3 and 6 months. Because we measure, you are never guessing.'],['Can you help with thinning edges from braids?','Yes. Traction alopecia is one of the most common conditions we treat, and it is very often reversible when caught early. We also show you how to keep wearing protective styles safely.'],['Is PRP painful?','We numb the scalp first. Most clients describe pressure and mild stinging for a few minutes, and go back to work the same day.'],['How much does treatment cost?','A consultation is ₦35,000 and is deducted if you start a programme within 30 days. Full prices are on our treatments page. You always know the cost before we begin.'],['How do I pay?','Bank transfer, POS or card at the clinic. A deposit secures PRP and programme bookings. You receive a receipt by email.']].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<i></i></summary><p>${a}</p></details>`).join('');
+show(0);
 }
 </script>
 </body>

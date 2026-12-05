@@ -54,7 +54,7 @@ function mergeExtra() {
   K.siteBookings().forEach((b) => {
     const c = mk(b, 'Website');
     const s = K.svc(b.sid) || K.svc('consult');
-    D.appts.push({ id: 'W-' + b.ref, cid: c.id, sid: s.id, date: b.date, time: b.time, dur: s.dur, price: b.price || s.price, status: 'pending', staff: 'Kune', pay: b.pay === 'clinic' ? 'At clinic' : 'Paystack', source: 'Website', created: (b.created || '').slice(0, 10) || TS, web: true, ref: b.ref, concern: b.concern, notes: b.notes });
+    D.appts.push({ id: 'W-' + b.ref, cid: c.id, sid: s.id, date: b.date, time: b.time, dur: s.dur, price: b.price || s.price, status: 'pending', staff: 'Kunle', pay: b.pay === 'clinic' ? 'At clinic' : 'Paystack', source: 'Website', created: (b.created || '').slice(0, 10) || TS, web: true, ref: b.ref, concern: b.concern, notes: b.notes });
   });
   ST.added.forEach((a) => {
     const c = a.newClient ? mk(a.newClient, 'Walk-in') : D.clients.find((x) => x.id === a.cid);
@@ -262,7 +262,7 @@ function newAppt(cid, date, time) {
    <div id="nn" ${cid ? 'hidden' : ''}><div class="kv" style="gap:10px;background:none"><div class="fl" style="background:none;padding:0"><label for="nn1">Full name</label><input id="nn1"></div><div class="fl" style="background:none;padding:0"><label for="nn2">Phone</label><input id="nn2" type="tel"></div></div></div>
    <div class="fl"><label for="ns">Treatment</label><select id="ns">${K.services.filter((s) => !ST.off[s.id]).map((s) => `<option value="${s.id}">${e(s.name)} · ${N(s.price)}</option>`).join('')}</select></div>
    <div class="kv" style="gap:10px;background:none"><div class="fl" style="background:none;padding:0"><label for="nd">Date</label><input id="nd" type="date" value="${d0}"></div><div class="fl" style="background:none;padding:0"><label for="ntm">Time</label><input id="ntm" type="time" value="${time || '10:00'}" step="1800"></div></div>
-   <div class="fl"><label for="nst">Practitioner</label><select id="nst"><option>Kune</option><option>Amaka</option></select></div>
+   <div class="fl"><label for="nst">Practitioner</label><select id="nst"><option>Kunle</option><option>Amaka</option></select></div>
    <p id="ner" style="color:var(--bad);font-size:13px;min-height:18px;margin:0"></p>
    <div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn btn-o" id="ncx">Cancel</button><button class="btn btn-p">Save appointment</button></div></form>`);
   $('#nc').onchange = () => ($('#nn').hidden = !!$('#nc').value);
@@ -327,7 +327,7 @@ V.overview = () => {
   const rateC = cur.total ? ((cur.cx + cur.ns) / cur.total) * 100 : 0;
   const dayRev = []; for (let i = 13; i >= 0; i--) { const d = K.ymd(K.addDays(TODAY, -i)); dayRev.push(stats(d, d)); }
   return `
-  <div class="ph"><div><h1>Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, Kune.</h1><p>${todayL.length} appointments today · ${cur.pend} waiting for confirmation · ${followups().length} patients due a follow-up</p></div>
+  <div class="ph"><div><h1>Good ${hr < 12 ? 'morning' : hr < 17 ? 'afternoon' : 'evening'}, Kunle.</h1><p>${todayL.length} appointments today · ${cur.pend} waiting for confirmation · ${followups().length} patients due a follow-up</p></div>
   <div class="seg" id="per">${[['today', 'Today'], ['week', 'This week'], ['month', 'This month'], ['year', '12 months']].map(([k, t]) => `<button class="${k === PER ? 'on' : ''}" data-p="${k}">${t}</button>`).join('')}</div></div>
   <div class="kpis">
     <div class="kpi hero"><small>Revenue · ${PER === 'year' ? 'last 12 months' : PER === 'today' ? 'today' : 'so far'}</small><b class="num">${N(cur.rev)}</b><div class="d">${delta(curTD.rev, prevTD.rev)} <span>${r.label}</span></div>${spark(dayRev.map((s) => s.rev), '#cdea5c')}</div>
@@ -343,7 +343,7 @@ V.overview = () => {
     <div class="card"><h3>Monthly revenue <span class="lg"><span><i style="background:#1d4d46"></i>Treatments</span><span><i style="background:#9fb9b3"></i>Products</span><span><i style="background:#c2412d;height:2px"></i>Target</span></span></h3><div class="fig" id="f1"></div></div>
     <div class="card goal"><h3>${K.MONTHS_L[TODAY.getMonth()]} target <small>${N(target)}</small></h3><div class="big num">${N(thisM.rev)}</div><div class="track"><span style="width:${Math.min(100, (thisM.rev / target) * 100)}%"></span></div><small style="color:var(--soft)">${((thisM.rev / target) * 100).toFixed(0)}% reached · ${N(thisM.booked)} more already booked this month</small>
       <h3 style="margin-top:22px">Today's chair <small>${todayL.filter((a) => a.status === 'completed').length} of ${todayL.length} done</small></h3>
-      <div class="sched" style="max-height:330px;overflow-y:auto;margin-right:-8px;padding-right:4px">${todayL.length ? todayL.map((a) => `<button class="si" data-a="${a.id}"><span class="t">${K.fmtTime(a.time)}<small>${a.dur} min</small></span><span class="ln" style="background:${a.staff === 'Kune' ? 'var(--sp3)' : '#b08d2f'}"></span><span><b>${e(CL[a.cid].name)}</b><small>${e(svcName(a.sid))} · ${a.staff}</small></span>${pill(a.status)}</button>`).join('') : '<p class="empty">No appointments today.</p>'}</div></div>
+      <div class="sched" style="max-height:330px;overflow-y:auto;margin-right:-8px;padding-right:4px">${todayL.length ? todayL.map((a) => `<button class="si" data-a="${a.id}"><span class="t">${K.fmtTime(a.time)}<small>${a.dur} min</small></span><span class="ln" style="background:${a.staff === 'Kunle' ? 'var(--sp3)' : '#b08d2f'}"></span><span><b>${e(CL[a.cid].name)}</b><small>${e(svcName(a.sid))} · ${a.staff}</small></span>${pill(a.status)}</button>`).join('') : '<p class="empty">No appointments today.</p>'}</div></div>
   </div>
   <div class="g g3">
     <div class="card"><h3>Weekly bookings <small>last 12 weeks</small></h3><div class="fig" id="f2" style="height:220px"></div></div>
@@ -397,7 +397,7 @@ function bindCommon() {
 let CV = 'week', CD = new Date(TODAY);
 V.calendar = () => {
   const head = `<div class="ph"><div><h1>Calendar</h1><p>${calLabel()}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><div class="seg" id="cv">${['day', 'week', 'month'].map((k) => `<button class="${k === CV ? 'on' : ''}" data-v="${k}">${k[0].toUpperCase() + k.slice(1)}</button>`).join('')}</div><div class="seg"><button id="cp" aria-label="Previous">‹</button><button id="ct">Today</button><button id="cn" aria-label="Next">›</button></div></div></div>
-  <div class="lg"><span><i style="background:#e6efe9;border:2px solid #1d4d46"></i>Kune</span><span><i style="background:#f3eedf;border:2px solid #b08d2f"></i>Amaka</span><span><i style="background:repeating-linear-gradient(135deg,#ddd 0 3px,#fff 3px 6px)"></i>Pending</span><span>Click an empty slot to book</span></div>`;
+  <div class="lg"><span><i style="background:#e6efe9;border:2px solid #1d4d46"></i>Kunle</span><span><i style="background:#f3eedf;border:2px solid #b08d2f"></i>Amaka</span><span><i style="background:repeating-linear-gradient(135deg,#ddd 0 3px,#fff 3px 6px)"></i>Pending</span><span>Click an empty slot to book</span></div>`;
   if (CV === 'month') return head + monthGrid();
   const days = CV === 'day' ? [new Date(CD)] : [0, 1, 2, 3, 4, 5].map((i) => K.addDays(startOfWeek(CD), i));
   const H0 = 9, H1 = 18, PX = 64;
@@ -408,7 +408,7 @@ V.calendar = () => {
     ${days.map((d) => { const ds = K.ymd(d); const L = D.appts.filter((a) => a.date === ds);
       return `<div class="tc" data-day="${ds}">${Array.from({ length: H1 - H0 }, (_, i) => `<div class="hr" data-h="${H0 + i}"></div>`).join('')}
       ${L.map((a) => { const [h, m] = a.time.split(':').map(Number); const top = (h + m / 60 - H0) * PX; const ht = Math.max(28, (a.dur / 60) * PX - 4);
-        const lane = a.staff === 'Kune' ? 0 : 1;
+        const lane = a.staff === 'Kunle' ? 0 : 1;
         const style = `top:${top}px;height:${ht}px;left:calc(${lane * 50}% + 3px);right:auto;width:calc(50% - 6px)`;
         return `<button class="ev e-${a.staff} x-${a.status}" style="${style}" data-a="${a.id}" data-tip="${e(CL[a.cid].name)} · ${e(svcName(a.sid))} · ${K.fmtTime(a.time)}"><b>${e(CL[a.cid].name)}</b>${ht > 40 ? e(svcName(a.sid)) : ''}</button>`; }).join('')}
       ${ds === TS && nowH > H0 && nowH < H1 ? `<div class="now" style="top:${(nowH - H0) * PX}px"></div>` : ''}</div>`; }).join('')}
@@ -577,7 +577,7 @@ V.analytics = () => {
   const slotsAvail = 13 * (5 * 18 + 12) * 2; // ~13 weeks, 2 chairs
   const util = (L.filter((a) => a.status === 'completed').reduce((t, a) => t + a.dur / 30, 0) / slotsAvail) * 100;
   const ret60 = (() => { const cs = D.clients.filter((c) => c.joined >= K.ymd(K.addDays(TODAY, -240)) && c.joined <= K.ymd(K.addDays(TODAY, -60))); return cs.length ? (cs.filter((c) => c.appts.filter((a) => a.status === 'completed').length >= 2).length / cs.length) * 100 : 0; })();
-  const staff = ['Kune', 'Amaka'].map((s) => { const m = L.filter((a) => a.staff === s && a.status === 'completed'); return [s, m.reduce((t, a) => t + a.price, 0), m.length + ' visits']; });
+  const staff = ['Kunle', 'Amaka'].map((s) => { const m = L.filter((a) => a.staff === s && a.status === 'completed'); return [s, m.reduce((t, a) => t + a.price, 0), m.length + ' visits']; });
   return `<div class="ph"><div><h1>Analytics</h1><p>How the clinic is performing and where to grow. Last 90 days unless stated.</p></div></div>
   <div class="kpis"><div class="kpi"><small>Chair utilisation</small><b class="num">${util.toFixed(0)}%</b><div class="d"><span>of available treatment time</span></div></div><div class="kpi"><small>60-day return rate</small><b class="num">${ret60.toFixed(0)}%</b><div class="d"><span>new patients who came back</span></div></div><div class="kpi"><small>Booking lead time</small><b class="num">${(L.reduce((t, a) => t + (K.parse(a.date) - K.parse(a.created)) / 864e5, 0) / (L.length || 1)).toFixed(1)} days</b><div class="d"><span>average days booked ahead</span></div></div><div class="kpi"><small>Online share</small><b class="num">${((D.clients.filter((c) => ['Instagram', 'Google', 'TikTok', 'Website'].includes(c.source)).length / D.clients.length) * 100).toFixed(0)}%</b><div class="d"><span>of patients found you online</span></div></div></div>
   <div class="g g21"><div class="card"><h3>Busiest times <small>appointments per hour slot</small></h3><div class="hm" style="--c:${hrs.length}"><div></div>${hrs.map((h) => `<div>${h > 12 ? h - 12 : h}${h < 12 ? 'am' : 'pm'}</div>`).join('')}${dows.map((d, i) => `<div class="l">${K.DAYS[d]}</div>` + grid[i].map((v, j) => `<div data-tip="${K.DAYS[d]} ${hrs[j]}:00 · ${v} appointments" style="background:rgba(29,77,70,${0.06 + (v / mx) * 0.9});color:${v / mx > 0.5 ? '#fff' : 'var(--ink)'}">${v}</div>`).join('')).join('')}</div><p style="margin:14px 0 0;font-size:13px;color:var(--soft)">Light cells are spare capacity. Fill them with membership visits or a weekday offer.</p></div>
